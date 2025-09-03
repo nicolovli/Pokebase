@@ -1,11 +1,13 @@
+import { Route, Routes } from 'react-router-dom'
 import './Index.css'
+import { HomePage } from './pages/HomePage'
+import { InformationPage } from './pages/InformationPage'
 
-function App() {
+export const App = () => {
   return (
-    <>
-      <div>{/* pages here for next issue */}</div>
-    </>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/pokemon/:id" element={<InformationPage />} />
+    </Routes>
   )
 }
-
-export default App
