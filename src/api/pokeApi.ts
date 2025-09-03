@@ -1,0 +1,23 @@
+import { Pokemon } from '../lib/types'
+
+const API_URL = 'https://pokeapi.co/api/v2'
+
+//Fetch one specific pokemon through ID
+export const fetchPokemon = async (id: number): Promise<Pokemon> => {
+  const response = await fetch(`${API_URL}/pokemon/${id}`)
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch pokemon')
+  }
+  return await response.json()
+}
+
+//Fetch the whole pokemon list, with limit 20.
+export const fetchPokemonList = async (limit = 20, offset = 0) => {
+  const response = await fetch(`${API_URL}/pokemon?limit=${limit}&offset=${offset}`)
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch pokemon list')
+  }
+  return await response.json()
+}
