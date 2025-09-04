@@ -1,0 +1,18 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.header_logo img {
+  height: clamp(40px, 8vw, 80px);
+  width: auto;
+  object-fit: contain;
+}
+
+.header_content img {
+  height: clamp(40px, 8vw, 80px);
+  width: auto;
+  object-fit: contain;
+}

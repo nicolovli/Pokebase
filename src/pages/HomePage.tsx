@@ -1,8 +1,3 @@
 export const HomePage = () => {
-  return (
-    <div>
-      <div>homepage</div>
-      {/* homepage here */}
-    </div>
-  )
+  return <div>{/* homepage here */}</div>
 }

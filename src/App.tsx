@@ -2,12 +2,16 @@ import { Route, Routes } from 'react-router-dom'
 import './Index.css'
 import { HomePage } from './pages/HomePage'
 import { InformationPage } from './pages/InformationPage'
+import { Header } from './components/Header'
 
 export const App = () => {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/pokemon/:id" element={<InformationPage />} />
-    </Routes>
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/pokemon/:id" element={<InformationPage />} />
+      </Routes>
+    </>
   )
 }

@@ -1,5 +1,20 @@
 body {
+  --bg: clamp(160px, 45vw, 500px);
+  --bg-offset1: calc(var(--bg) * -0.25); /* 20% off-screen left/up */
+  --bg-offset2: calc(var(--bg) * -0.6); /* 20% off-screen left/up */
+  --bg-offset22: calc(var(--bg) * 0.1); /* 20% off-screen left/up */
   background-color: #f6f8fc;
+  background-image: url('/pokeball-bg.png'), url('/pokeball-bg.png'), url('/pokeball-bg.png');
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size:
+    var(--bg) var(--bg),
+    var(--bg) var(--bg),
+    var(--bg) var(--bg);
+  background-position:
+    left var(--bg-offset1) top var(--bg-offset1),
+    right var(--bg-offset1) bottom -1rem,
+    right var(--bg-offset22) top var(--bg-offset2);
+  background-attachment: fixed; /* doesn’t move on scroll */
 }
 
 /* Mobile is default */
