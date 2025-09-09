@@ -1,0 +1,4 @@
+.hearticon {
+  cursor: pointer;
+  transition: fill 0.2s ease;
+}
