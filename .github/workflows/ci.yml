@@ -1,0 +1,41 @@
+name: GitHub CI pipeline
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  install:
+    runs-on: self-hosted
+    strategy:
+      matrix:
+        node-version: [24.6.0]
+
+    steps:
+      - name: repo checkout # GitHub action so that the workflow can access the code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+          clean: true
+
+      - name: Node setup # sets up Node.js in the runner environment
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: install dependencies
+        run: npm install
+
+      - name: build
+        run: npm run build
+
+      - name: test
+        run: npm test
+
+      - name: linting
+        run: npm run lint
+
+      - name: prettier formatting
+        run: npx prettier --check .
