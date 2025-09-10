@@ -1,0 +1,112 @@
+.home {
+  width: min(1500px, 94%);
+  margin: 24px auto 64px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+/* Search (flex row) */
+.home__search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.shell {
+  background: #ffffff;
+  border: 2px dashed #e3e3e3;
+  color: #9a9a9a;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+}
+/* Any direct child inside search stretches and gets height */
+.home__search > * {
+  flex: 1 1 auto;
+  min-height: clamp(64px, 5vw, 88px);
+}
+
+/* Toolbar */
+.home__toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Single long filter bar (drop-in component) */
+.home__filterbar {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.home__filterbar > * {
+  width: 100%;
+  min-height: clamp(52px, 3.5vw, 80px);
+  border-radius: 14px;
+}
+
+/* Chips: horizontal scroll on mobile */
+/* (chips removed in shell) */
+
+.home__sort {
+  align-self: flex-end;
+  flex: 0 0 auto; /* don't shrink */
+}
+.shell--pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* Grid area */
+.home__grid {
+  display: grid;
+  grid-template-columns: 1fr; /* mobile first: 1 column */
+  gap: clamp(20px, 2.4vw, 32px);
+  margin-top: 8px;
+}
+
+.shell--card {
+  min-height: clamp(220px, 20vw, 300px); /* placeholder height */
+  border-radius: 18px;
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .home__toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  /* Make filter bar stretch up to the sort pill */
+  .home__filterbar {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .home__chips {
+    overflow: visible;
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+  .home__grid {
+    grid-template-columns: repeat(2, minmax(320px, 1fr));
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .home {
+    width: min(1600px, 92%);
+  }
+  .home__grid {
+    grid-template-columns: repeat(3, minmax(340px, 1fr));
+  }
+}
+
+/* Large desktop: still max 3 columns, just larger cards */
+@media (min-width: 1280px) {
+  .home__grid {
+    grid-template-columns: repeat(3, minmax(380px, 1fr));
+  }
+}
