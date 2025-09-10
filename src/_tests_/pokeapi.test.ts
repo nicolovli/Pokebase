@@ -1,4 +1,4 @@
-import { fetchPokemon, fetchPokemonList } from '../api/pokeApi'
+import { fetchPokemon, fetchPokemonList, fetchPokemonTypes } from '../api/pokeApi'
 import { Pokemon } from '../lib/types'
 
 describe('pokeapi.ts', () => {
@@ -76,4 +76,35 @@ describe('pokeapi.ts', () => {
     )
     await expect(fetchPokemonList()).rejects.toThrow('Failed to fetch pokemon list')
   })
+})
+//Test fetchPokemonTypes
+it('fetchPokemonTypes returns the types list', async () => {
+  const mockTypes = {
+    results: [
+      { name: 'fire', url: 'https://pokeapi.co/api/v2/type/10/' },
+      { name: 'water', url: 'https://pokeapi.co/api/v2/type/11/' },
+    ],
+  }
+
+  // Strongly type the mock to match `fetch`
+  const mockFetch: typeof fetch = vi.fn(() =>
+    Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve(mockTypes),
+    } as unknown as Response),
+  )
+
+  vi.stubGlobal('fetch', mockFetch)
+
+  const result = await fetchPokemonTypes()
+  expect(result).toEqual(mockTypes)
+  expect(mockFetch).toHaveBeenCalledWith('https://pokeapi.co/api/v2/type')
+})
+
+it('fetchPokemonTypes throws if response not ok', async () => {
+  const mockFetch: typeof fetch = vi.fn(() => Promise.resolve({ ok: false } as unknown as Response))
+
+  vi.stubGlobal('fetch', mockFetch)
+
+  await expect(fetchPokemonTypes()).rejects.toThrow('Failed to fetch pokemon types')
 })

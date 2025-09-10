@@ -1,0 +1,127 @@
+.mobile-trigger {
+  display: none;
+}
+
+.types-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .types-row {
+    display: none;
+  }
+  .mobile-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+/* ---------- Modal ---------- */
+.types-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.types-modal-backdrop.isOpen {
+  display: flex;
+}
+
+.types-modal {
+  width: min(400px, 92vw);
+  margin-top: 2rem;
+  max-height: 80vh;
+  background: white;
+  color: var(--color-text-invert);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  transform: translateY(8px);
+  opacity: 0;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.types-modal.isOpen {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.types-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.types-modal__title {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.types-modal__body {
+  padding: 0rem 2rem 2rem 2rem;
+  overflow: auto;
+}
+
+/* Two-column grid of type buttons */
+.types-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Make TypeButton chips expand full width nicely inside grid */
+.types-grid .type-button {
+  width: 100%;
+  margin: 0;
+  justify-content: center;
+}
+
+/* Footer actions */
+.types-modal__footer {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--color-border);
+  justify-content: flex-end;
+}
+
+/* Simple close icon button */
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: black;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.icon-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Keep your Clear variants */
+.type-button.clear {
+  background-color: #95989b;
+}
+.type-button.clear.isDisabled {
+  background-color: #a7a7a7db;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* Optional: prevent body scroll when modal open (toggle this class on <body>) */
+body.types-modal-open {
+  overflow: hidden;
+}

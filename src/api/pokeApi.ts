@@ -21,3 +21,12 @@ export const fetchPokemonList = async (limit = 20, offset = 0) => {
   }
   return await response.json()
 }
+//Fetch pokemon types
+export const fetchPokemonTypes = async () => {
+  const response = await fetch(`${API_URL}/type`)
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch pokemon types')
+  }
+  return await response.json()
+}
