@@ -1,4 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kumbh+Sans:wght@100..900&display=swap');
+
 body {
+  font-family: 'Kumbh Sans', 'Inter';
   --bg: clamp(160px, 45vw, 500px);
   --bg-offset1: calc(var(--bg) * -0.25); /* 20% off-screen left/up */
   --bg-offset2: calc(var(--bg) * -0.6); /* 20% off-screen left/up */
@@ -15,6 +19,13 @@ body {
     right var(--bg-offset1) bottom -1rem,
     right var(--bg-offset22) top var(--bg-offset2);
   background-attachment: fixed; /* doesn’t move on scroll */
+}
+
+#informationPage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: auto;
 }
 
 /* Mobile is default */

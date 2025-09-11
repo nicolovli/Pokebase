@@ -3,15 +3,16 @@ import './heartIcon.css'
 
 type HeartIconProps = {
   size?: number
+  className?: string
 }
 
-export const HeartIcon = ({ size = 30 }: HeartIconProps) => {
+export const HeartIcon = ({ className, size = 30 }: HeartIconProps) => {
   const [liked, setLiked] = useState(false)
 
   return (
     <svg
       onClick={() => setLiked(!liked)}
-      className="hearticon"
+      className={`${className ?? ''} hearticon`}
       width={size}
       height={size}
       viewBox="0 0 38 38"

@@ -18,9 +18,8 @@ export type PokeAbilities = {
 }
 
 //Pokemon picture
-export type PokeForm = {
-  name: string
-  url: string
+export type PokemonPicture = {
+  front_default: string
 }
 
 //Pokemon Stat
@@ -43,7 +42,7 @@ export type Pokemon = {
     latest: string
     legacy: string
   }
-  forms: PokeForm[]
+  sprites: PokemonPicture
   height: number
   weight: number
   stats: PokeStat[]

@@ -17,7 +17,7 @@ describe('Header', () => {
     expect(headerEl).toHaveClass('header')
   })
 
-  it('has exactly two images in the header', () => {
+  it('has exactly one images in the header', () => {
     render(<Header />)
     const imgs = screen.getAllByRole('img')
     expect(imgs.length).toBe(1)

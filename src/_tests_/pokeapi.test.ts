@@ -15,7 +15,7 @@ describe('pokeapi.ts', () => {
       abilities: [],
       types: [],
       cries: { latest: '', legacy: '' },
-      forms: [],
+      sprites: { front_default: '' },
       height: 7,
       weight: 69,
       stats: [],
