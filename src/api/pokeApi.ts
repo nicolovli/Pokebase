@@ -13,8 +13,9 @@ export const fetchPokemon = async (id: number): Promise<Pokemon> => {
 }
 
 //Fetch the whole pokemon list, with limit 20.
-export const fetchPokemonList = async (limit = 20, offset = 0) => {
-  const response = await fetch(`${API_URL}/pokemon?limit=${limit}&offset=${offset}`)
+export const fetchPokemonList = async (limit = 20, offset = 0, signal?: AbortSignal) => {
+  const url = `${API_URL}/pokemon?limit=${limit}&offset=${offset}`
+  const response = signal ? await fetch(url, { signal }) : await fetch(url)
 
   if (!response.ok) {
     throw new Error('Failed to fetch pokemon list')
