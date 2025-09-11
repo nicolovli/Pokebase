@@ -15,13 +15,13 @@ jobs:
 
     steps:
       - name: repo checkout # GitHub action so that the workflow can access the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
           clean: true
 
       - name: Node setup # sets up Node.js in the runner environment
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
 
