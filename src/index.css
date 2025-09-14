@@ -21,13 +21,6 @@ body {
   background-attachment: fixed; /* doesn’t move on scroll */
 }
 
-#informationPage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: auto;
-}
-
 /* Mobile is default */
 /* Tablet */
 @media (min-width: 600px) {

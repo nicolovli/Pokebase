@@ -1,10 +1,11 @@
 import { Pokemon } from '../lib/types'
 import './pokeInfo.css'
 import { useParams } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { fetchPokemon } from '../api/pokeApi'
 import { HeartIcon } from './HeartIcon'
 import sound from '../assets/images/sound.png'
+import { useEffect } from 'react'
 
 const formatStateName = (name) => {
   switch (name) {
@@ -35,6 +36,7 @@ const playSound = (url: string) => {
 
 export const PokeInfo = () => {
   const { id } = useParams<{ id: string }>()
+  const queryClient = useQueryClient()
 
   const {
     data: pokemon,
@@ -45,6 +47,29 @@ export const PokeInfo = () => {
     queryFn: () => fetchPokemon(Number(id)), // fetcher function
     enabled: !!id, // only run if id is defined
   })
+
+  useEffect(() => {
+    if (id) {
+      const currentId = Number(id)
+
+      if (currentId < 10200) {
+        queryClient.prefetchQuery({
+          queryKey: ['pokemon', String(currentId + 1)],
+          queryFn: () => fetchPokemon(currentId + 1),
+          staleTime: 5 * 60 * 1000,
+        })
+      }
+
+      // Preload previous Pokemon
+      if (currentId > 1) {
+        queryClient.prefetchQuery({
+          queryKey: ['pokemon', String(currentId - 1)],
+          queryFn: () => fetchPokemon(currentId - 1),
+          staleTime: 5 * 60 * 1000,
+        })
+      }
+    }
+  }, [id, queryClient])
 
   if (isLoading) return <p>Loading...</p>
   if (isError) return <p>Not found</p>

@@ -1,0 +1,56 @@
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { ArrowLeft } from '../components/ArrowLeft'
+import { fireEvent, render, screen } from '@testing-library/react'
+
+const mockNavigate = vi.fn()
+
+vi.mock('react-router-dom', async () => {
+  const actual = await vi.importActual('react-router-dom')
+  return {
+    ...actual,
+    useNavigate: vi.fn(() => mockNavigate),
+  }
+})
+
+describe('ArrowLeft component', () => {
+  beforeEach(() => {
+    mockNavigate.mockClear()
+  })
+
+  it('renders correctly', () => {
+    render(
+      <MemoryRouter initialEntries={['/pokemon/5']}>
+        <Routes>
+          <Route path="/pokemon/:id" element={<ArrowLeft />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(screen.getByTestId('arrow_left')).toBeInTheDocument()
+  })
+
+  it('navigates to previous id when clicked', () => {
+    render(
+      <MemoryRouter initialEntries={['/pokemon/5']}>
+        <Routes>
+          <Route path="/pokemon/:id" element={<ArrowLeft />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByTestId('arrow_left'))
+    expect(mockNavigate).toHaveBeenCalledWith('/pokemon/4')
+  })
+
+  it('does not navigate if previous id <= 0', () => {
+    render(
+      <MemoryRouter initialEntries={['/pokemon/1']}>
+        <Routes>
+          <Route path="/pokemon/:id" element={<ArrowLeft />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    fireEvent.click(screen.getByTestId('arrow_left'))
+    expect(mockNavigate).not.toHaveBeenCalled()
+  })
+})
