@@ -1,19 +1,39 @@
 // @vitest-environment jsdom
-import { it, expect } from 'vitest'
+import { it, expect, beforeEach, vi, Mock } from 'vitest'
 import '@testing-library/jest-dom'
 import { render, screen, within } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
-// Minimal provider wrapper
+import { fetchPokemon } from '../_mock_/pokeApi'
+import { fetchPokemonTypes } from '../_mock_/fetchPokemonTypes'
+
+// Mock pokemon and types from queries
+vi.mock('../api/pokeApi', () => ({
+  fetchPokemon,
+  fetchPokemonTypes,
+}))
+
 const withProviders = (ui: React.ReactElement) => {
-  const client = new QueryClient()
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
   return render(
     <QueryClientProvider client={client}>
       <BrowserRouter>{ui}</BrowserRouter>
     </QueryClientProvider>,
   )
 }
+
+beforeEach(() => {
+  vi.clearAllMocks()
+  ;(fetchPokemon as Mock).mockResolvedValue({
+    id: 25,
+    name: 'pikachu',
+    types: [{ type: { name: 'electric' } }],
+    sprites: { front_default: 'pikachu.png' },
+  })
+})
 
 it('HomePage: per element — placeholder OR component assertions', async () => {
   const { HomePage } = await import('../pages/HomePage')
@@ -52,12 +72,10 @@ it('HomePage: per element — placeholder OR component assertions', async () => 
     within(sortRegion).queryByRole('listbox')
   expect(sortPlaceholder || sortControl).toBeTruthy()
 
-  // Grid: placeholder cards OR real cards
-  const placeholderCards = container.querySelectorAll('.home__grid .shell--card')
-  if (placeholderCards.length) {
-    expect(placeholderCards.length).toBe(6)
-  } else {
-    // Expect 6 articles (real cards) when placeholders are gone
-    expect(container.querySelectorAll('.home__grid article').length).toBe(6)
-  }
+  // Waits for a card to be present and checks for 15 cards
+  await screen.findByRole('button', { name: /learn more/i })
+
+  const articles = container.querySelectorAll('.home__grid article')
+  expect(articles.length).toBe(15)
+  expect(screen.getAllByText(/pikachu/i).length).toBe(15)
 })

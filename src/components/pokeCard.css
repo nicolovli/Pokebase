@@ -1,0 +1,90 @@
+.poke-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: sans-serif;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.poke-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-left: 10px;
+}
+
+.poke-types {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+
+/* TODO: change after type implement issue */
+.type {
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 16px;
+  text-transform: capitalize;
+  color: #fff;
+}
+
+/* TODO: change after type implement issue */
+.type.grass {
+  background-color: #78c850;
+}
+
+/* TODO: change after type implement issue */
+.type.poison {
+  background-color: #a040a0;
+}
+
+.heart-icon {
+  cursor: pointer;
+}
+
+.poke-id {
+  font-size: 23px;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.poke-card__body {
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+}
+
+.poke-name {
+  font-size: 32px;
+  text-transform: capitalize;
+  margin: 0 0 0 10px;
+}
+
+.poke-image {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+.poke-card__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.learn-more-btn {
+  padding: 12px 24px;
+  border: none;
+  background-color: #ccc;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  margin: 10px;
+}
