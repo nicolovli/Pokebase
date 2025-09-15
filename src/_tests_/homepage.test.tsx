@@ -48,6 +48,9 @@ it('HomePage: per element — placeholder OR component assertions', async () => 
   expect(toolbarSection).toBeInTheDocument()
   expect(gridSection).toBeInTheDocument()
 
+  // Big homepage logo should be present (distinct from header logo)
+  expect(screen.getByAltText(/pok[eé]base logo/i)).toBeInTheDocument()
+
   // Search: placeholder OR input
   const searchPlaceholder = within(searchSection).queryByText(/search input/i)
   const searchInput = within(searchSection).queryByRole('textbox')

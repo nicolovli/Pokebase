@@ -11,6 +11,9 @@ export const HomePage = () => {
 
   return (
     <main className="home">
+      <div className="home__brand" aria-hidden={false}>
+        <img src="/src/assets/images/pokéBase_logo.png" alt="PokéBase logo" />
+      </div>
       <section className="home__search" aria-label="Search">
         <SearchBar />
       </section>

@@ -6,6 +6,26 @@
   gap: clamp(12px, 2vw, 28px);
 }
 
+/* Big brand logo centered above search */
+.home__brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: clamp(6px, 1.2vw, 14px);
+}
+.home__brand img {
+  width: clamp(220px, 34vw, 520px);
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.12));
+}
+
+/* Make the logo bigger on phones */
+@media (max-width: 480px) {
+  .home__brand img {
+    width: clamp(260px, 80vw, 520px);
+  }
+}
+
 /* Search (flex row) */
 .home__search {
   display: flex;
