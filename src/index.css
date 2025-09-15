@@ -21,6 +21,10 @@ body {
   background-attachment: fixed; /* doesn’t move on scroll */
 }
 
+button {
+  font-family: inherit;
+}
+
 /* Mobile is default */
 /* Tablet */
 @media (min-width: 600px) {

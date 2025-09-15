@@ -96,7 +96,7 @@ export const PokeInfo = () => {
         {/* TODO Has to change after type implement issue */}
         <div id="cardType">
           {pokemon.types.map((t) => (
-            <span key={t.type.name} className={'type'}>
+            <span key={t.type.name} className={'typeforpokeinfo'}>
               {t.type.name}
             </span>
           ))}

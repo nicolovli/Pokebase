@@ -1,5 +1,6 @@
 import { ArrowLeft } from '../components/ArrowLeft'
 import { ArrowRight } from '../components/ArrowRight'
+import { BackButton } from '../components/BackButton'
 import { PokeInfo } from '../components/PokeInfo'
 import './informationPage.css'
 
@@ -8,7 +9,7 @@ export const InformationPage = () => {
     <div id="informationPage">
       <section id="homeAndArrow">
         <section id="buttonHomepage">
-          <div className="shell shell--pill">Home</div>
+          <BackButton />
         </section>
         <section id="arrow">
           <ArrowLeft />

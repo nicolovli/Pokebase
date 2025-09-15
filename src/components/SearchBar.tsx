@@ -136,6 +136,7 @@ export const SearchBar = ({ placeholder = 'search eg, ditto or pikachu' }: Searc
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
           className="searchbar__input"
+          name="search"
         />
       </form>
 
