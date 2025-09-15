@@ -5,6 +5,7 @@ import { fetchPokemon } from '../api/pokeApi'
 import { HeartIcon } from './HeartIcon'
 import { useNavigate } from 'react-router-dom'
 import { useFavorites } from '../context/FavoritesContext'
+import { TypeButton } from './TypeButton'
 
 type PokeInfoProps = {
   id: number // uses id as prop to render multiple pokemon cards
@@ -30,12 +31,9 @@ export const PokeCard = ({ id }: PokeInfoProps) => {
   return (
     <article className="poke-card">
       <div className="poke-card__header">
-        {/* TODO: change after type implement issue */}
         <div className="poke-types">
           {pokemon.types.map((t) => (
-            <span key={t.type.name} className={`type ${t.type.name}`}>
-              {t.type.name}
-            </span>
+            <TypeButton key={t.type.name} name={t.type.name} disabled />
           ))}
           <HeartIcon
             className="heart-icon"

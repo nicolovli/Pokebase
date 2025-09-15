@@ -65,16 +65,16 @@
 
 #cardType {
   display: flex;
-  gap: 0.5rem;
   justify-content: flex-start;
 }
 
-.typeforpokeinfo {
-  padding: 0.25rem 0.5rem;
-  border-radius: 1rem;
-  background-color: ghostwhite;
-  text-transform: capitalize;
-  font-family: 'Inter';
+/* Disables pointer events: hover and click */
+#cardType .type-button {
+  pointer-events: none;
+
+  /* Removes opacity when unselected - overrides the styling used on TypeButtons */
+  opacity: 1 !important;
+  filter: none !important;
 }
 
 .heartimg {

@@ -7,6 +7,7 @@ import { HeartIcon } from './HeartIcon'
 import sound from '../assets/images/sound.png'
 import { useEffect } from 'react'
 import { useFavorites } from '../context/FavoritesContext'
+import { TypeButton } from './TypeButton'
 
 const formatStateName = (name) => {
   switch (name) {
@@ -96,12 +97,9 @@ export const PokeInfo = () => {
             />
           </div>
         </div>
-        {/* TODO Has to change after type implement issue */}
         <div id="cardType">
           {pokemon.types.map((t) => (
-            <span key={t.type.name} className={'typeforpokeinfo'}>
-              {t.type.name}
-            </span>
+            <TypeButton key={t.type.name} name={t.type.name} disabled />
           ))}
           <HeartIcon
             className="heart-icon"

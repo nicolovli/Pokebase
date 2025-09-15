@@ -16,37 +16,26 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-left: 10px;
 }
 
 .poke-types {
   display: flex;
-  gap: 13px;
   align-items: center;
-}
-
-/* TODO: change after type implement issue */
-.type {
-  padding: 0.25rem 0.5rem;
-  border-radius: 1rem;
-  font-size: 16px;
-  text-transform: capitalize;
-  color: white;
-  background-color: ghostwhite;
-}
-
-/* TODO: change after type implement issue */
-.type.grass {
-  background-color: #78c850;
-}
-
-/* TODO: change after type implement issue */
-.type.poison {
-  background-color: #a040a0;
+  flex-wrap: wrap;
 }
 
 .heart-icon {
+  margin-left: auto;
   cursor: pointer;
+}
+
+/* Disables pointer events: hover and click */
+.poke-types .type-button {
+  pointer-events: none;
+
+  /* Removes opacity when unselected - overrides the styling used on TypeButtons */
+  opacity: 1 !important;
+  filter: none !important;
 }
 
 .poke-id {
