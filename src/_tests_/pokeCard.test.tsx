@@ -1,14 +1,15 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { vi, Mock } from 'vitest'
+import { vi } from 'vitest'
 import { PokeCard } from '../components/PokeCard'
-import { fetchPokemon } from '../api/pokeApi'
 import { MemoryRouter } from 'react-router-dom'
+import { FavoritesProvider } from '../context/FavoritesContext'
 
-vi.mock('../api/pokeApi', () => ({
-  fetchPokemon: vi.fn(),
-}))
+vi.mock('../api/pokeApi', async () => {
+  const { fetchPokemon } = await import('../_mock_/pokeApi')
+  return { fetchPokemon }
+})
 
 const createTestQueryClient = () =>
   new QueryClient({
@@ -19,57 +20,37 @@ const createTestQueryClient = () =>
     },
   })
 
+const renderWithProviders = (ui: React.ReactNode) => {
+  const queryClient = createTestQueryClient()
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter>
+        <FavoritesProvider>{ui}</FavoritesProvider>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  )
+}
+
 describe('PokeCard', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
-  test('renders loading state', () => {
-    ;(fetchPokemon as Mock).mockReturnValue(new Promise(() => {}))
-
-    const queryClient = createTestQueryClient()
-    render(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter>
-          <PokeCard id={25} />
-        </MemoryRouter>
-      </QueryClientProvider>,
-    )
-
+  it('renders loading state', () => {
+    renderWithProviders(<PokeCard id={25} />)
     expect(screen.getByText('Loading...')).toBeInTheDocument()
   })
 
-  test('renders error state', async () => {
-    ;(fetchPokemon as Mock).mockRejectedValue(new Error('fail'))
+  it('renders error state', async () => {
+    const { fetchPokemon } = await import('../_mock_/pokeApi')
+    fetchPokemon.mockRejectedValueOnce(new Error('fail'))
 
-    const queryClient = createTestQueryClient()
-    render(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter>
-          <PokeCard id={25} />
-        </MemoryRouter>
-      </QueryClientProvider>,
-    )
-
+    renderWithProviders(<PokeCard id={25} />)
     expect(await screen.findByText('Not found')).toBeInTheDocument()
   })
 
-  test('renders pokemon info after load', async () => {
-    ;(fetchPokemon as Mock).mockResolvedValue({
-      id: 25,
-      name: 'pikachu',
-      types: [{ type: { name: 'electric' } }],
-      sprites: { front_default: 'pikachu.png' },
-    })
-
-    const queryClient = createTestQueryClient()
-    render(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter>
-          <PokeCard id={25} />
-        </MemoryRouter>
-      </QueryClientProvider>,
-    )
+  it('renders pokemon info after load', async () => {
+    renderWithProviders(<PokeCard id={25} />)
 
     expect(await screen.findByText('pikachu')).toBeInTheDocument()
     expect(screen.getByText('#025')).toBeInTheDocument()
@@ -78,23 +59,22 @@ describe('PokeCard', () => {
     expect(screen.getByText('electric')).toBeInTheDocument()
   })
 
-  test('clicking learn more button', async () => {
-    ;(fetchPokemon as Mock).mockResolvedValue({
-      id: 25,
-      name: 'pikachu',
-      types: [{ type: { name: 'electric' } }],
-      sprites: { front_default: 'pikachu.png' },
-    })
+  it('clicking heart icon toggles favorite', async () => {
+    const { container } = renderWithProviders(<PokeCard id={25} />)
 
-    const queryClient = createTestQueryClient()
-    render(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter>
-          <PokeCard id={25} />
-        </MemoryRouter>
-      </QueryClientProvider>,
-    )
+    await screen.findByText('pikachu')
 
+    const heartIcon = container.querySelector('svg')
+    expect(heartIcon).toBeTruthy()
+    expect(heartIcon).toHaveAttribute('fill', 'none')
+
+    await userEvent.click(heartIcon!)
+
+    expect(heartIcon).toHaveAttribute('fill', 'pink')
+  })
+
+  it('clicking learn more button', async () => {
+    renderWithProviders(<PokeCard id={25} />)
     const learnMoreBtn = await screen.findByRole('button', { name: /learn more/i })
     await userEvent.click(learnMoreBtn)
   })

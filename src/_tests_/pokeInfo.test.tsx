@@ -3,8 +3,9 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { vi } from 'vitest'
 import { PokeInfo } from '../components/PokeInfo'
-
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { FavoritesProvider } from '../context/FavoritesContext'
+import { ReactNode } from 'react'
 
 // Create a fresh QueryClient for each test to avoid cache pollution
 const createTestQueryClient = () =>
@@ -16,39 +17,33 @@ const createTestQueryClient = () =>
     },
   })
 
+const renderWithProviders = (ui: ReactNode) => {
+  const queryClient = createTestQueryClient()
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <FavoritesProvider>
+        <MemoryRouter initialEntries={['/pokemon/25']}>
+          <Routes>
+            <Route path="/pokemon/:id" element={ui} />
+          </Routes>
+        </MemoryRouter>
+      </FavoritesProvider>
+    </QueryClientProvider>,
+  )
+}
+
 describe('PokeInfo', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
   test('renders loading state', () => {
-    const queryClient = createTestQueryClient()
-
-    render(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={['/pokemon/25']}>
-          <Routes>
-            <Route path="/pokemon/:id" element={<PokeInfo />} />
-          </Routes>
-        </MemoryRouter>
-      </QueryClientProvider>,
-    )
-
+    renderWithProviders(<PokeInfo />)
     expect(screen.getByText('Loading...')).toBeInTheDocument()
   })
 
   test('renders pokemon info after load', async () => {
-    const queryClient = createTestQueryClient()
-
-    render(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={['/pokemon/25']}>
-          <Routes>
-            <Route path="/pokemon/:id" element={<PokeInfo />} />
-          </Routes>
-        </MemoryRouter>
-      </QueryClientProvider>,
-    )
+    renderWithProviders(<PokeInfo />)
 
     const pokemonName = await screen.findByText('pikachu')
     expect(pokemonName).toBeInTheDocument()
@@ -68,7 +63,6 @@ describe('PokeInfo', () => {
   })
 
   test('plays sound when clicking sound icon', async () => {
-    const queryClient = createTestQueryClient()
     const playMock = vi.fn().mockResolvedValue(undefined)
 
     vi.stubGlobal(
@@ -83,15 +77,7 @@ describe('PokeInfo', () => {
       },
     )
 
-    render(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={['/pokemon/25']}>
-          <Routes>
-            <Route path="/pokemon/:id" element={<PokeInfo />} />
-          </Routes>
-        </MemoryRouter>
-      </QueryClientProvider>,
-    )
+    renderWithProviders(<PokeInfo />)
 
     const soundIcon = await screen.findByAltText('Play Sound')
     await userEvent.click(soundIcon)
@@ -103,7 +89,6 @@ describe('PokeInfo', () => {
   })
 
   test('shows alert when audio play fails', async () => {
-    const queryClient = createTestQueryClient()
     const playMock = vi.fn().mockRejectedValue(new Error('fail'))
     const alertMock = vi.fn()
     vi.stubGlobal('alert', alertMock)
@@ -120,15 +105,7 @@ describe('PokeInfo', () => {
       },
     )
 
-    render(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={['/pokemon/25']}>
-          <Routes>
-            <Route path="/pokemon/:id" element={<PokeInfo />} />
-          </Routes>
-        </MemoryRouter>
-      </QueryClientProvider>,
-    )
+    renderWithProviders(<PokeInfo />)
 
     const soundIcon = await screen.findByAltText('Play Sound')
     await userEvent.click(soundIcon)

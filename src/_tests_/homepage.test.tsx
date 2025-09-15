@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 import { fetchPokemon } from '../_mock_/pokeApi'
 import { fetchPokemonTypes } from '../_mock_/fetchPokemonTypes'
+import { FavoritesProvider } from '../context/FavoritesContext'
 
 // Mock pokemon and types from queries
 vi.mock('../api/pokeApi', () => ({
@@ -20,7 +21,9 @@ const withProviders = (ui: React.ReactElement) => {
   })
   return render(
     <QueryClientProvider client={client}>
-      <BrowserRouter>{ui}</BrowserRouter>
+      <FavoritesProvider>
+        <BrowserRouter>{ui}</BrowserRouter>
+      </FavoritesProvider>
     </QueryClientProvider>,
   )
 }

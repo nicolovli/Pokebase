@@ -6,6 +6,7 @@ import { fetchPokemon } from '../api/pokeApi'
 import { HeartIcon } from './HeartIcon'
 import sound from '../assets/images/sound.png'
 import { useEffect } from 'react'
+import { useFavorites } from '../context/FavoritesContext'
 
 const formatStateName = (name) => {
   switch (name) {
@@ -37,6 +38,8 @@ const playSound = (url: string) => {
 export const PokeInfo = () => {
   const { id } = useParams<{ id: string }>()
   const queryClient = useQueryClient()
+  const { favorites, toggleFavorite } = useFavorites()
+  const isFavorite = id ? favorites.includes(Number(id)) : false
 
   const {
     data: pokemon,
@@ -100,7 +103,12 @@ export const PokeInfo = () => {
               {t.type.name}
             </span>
           ))}
-          <HeartIcon className="heartimg" size={30} />
+          <HeartIcon
+            className="heart-icon"
+            size={35}
+            liked={isFavorite}
+            onClick={() => toggleFavorite(pokemon.id)}
+          />
         </div>
         <div id="cardMeasure">
           <p>

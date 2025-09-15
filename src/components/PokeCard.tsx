@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchPokemon } from '../api/pokeApi'
 import { HeartIcon } from './HeartIcon'
 import { useNavigate } from 'react-router-dom'
+import { useFavorites } from '../context/FavoritesContext'
 
 type PokeInfoProps = {
   id: number // uses id as prop to render multiple pokemon cards
@@ -11,6 +12,8 @@ type PokeInfoProps = {
 
 export const PokeCard = ({ id }: PokeInfoProps) => {
   const navigate = useNavigate()
+  const { favorites, toggleFavorite } = useFavorites()
+  const isFavorite = favorites.includes(id)
   const {
     data: pokemon,
     isLoading,
@@ -34,7 +37,12 @@ export const PokeCard = ({ id }: PokeInfoProps) => {
               {t.type.name}
             </span>
           ))}
-          <HeartIcon className="heart-icon" size={35} />
+          <HeartIcon
+            className="heart-icon"
+            size={35}
+            liked={isFavorite}
+            onClick={() => toggleFavorite(id)}
+          />
         </div>
         <span className="poke-id">#{pokemon.id.toString().padStart(3, '0')}</span>
       </div>

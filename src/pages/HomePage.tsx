@@ -3,11 +3,19 @@ import './homepage.css'
 import { SearchBar } from '../components/SearchBar'
 import { TypesButtonsContainer } from '../components/TypesButtonsContainer'
 import { PokeCard } from '../components/PokeCard'
+import { FilterButton } from '../components/FilterButton'
+import { useFavorites } from '../context/FavoritesContext'
 
 const POKEMON_IDS = Array.from({ length: 15 }, (_, i) => i + 1)
 
 export const HomePage = () => {
   const [, setSelectedTypes] = useState<string[]>([])
+  const { favorites } = useFavorites()
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false)
+
+  const visiblePokemon = showFavoritesOnly
+    ? POKEMON_IDS.filter((id) => favorites.includes(id))
+    : POKEMON_IDS
 
   return (
     <main className="home">
@@ -23,12 +31,15 @@ export const HomePage = () => {
           <TypesButtonsContainer onTypesChange={setSelectedTypes} />
         </div>
         <div className="home__sort">
-          <div className="shell shell--pill">Sort by type</div>
+          <FilterButton
+            showFavoritesOnly={showFavoritesOnly}
+            onToggle={() => setShowFavoritesOnly((prev) => !prev)}
+          />
         </div>
       </section>
 
       <section className="home__grid" aria-label="Card list">
-        {POKEMON_IDS.map((id) => (
+        {visiblePokemon.map((id) => (
           <PokeCard key={id} id={id} />
         ))}
       </section>

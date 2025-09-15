@@ -1,17 +1,16 @@
-import { useState } from 'react'
 import './heartIcon.css'
 
 type HeartIconProps = {
   size?: number
   className?: string
+  liked: boolean
+  onClick: () => void
 }
 
-export const HeartIcon = ({ className, size = 30 }: HeartIconProps) => {
-  const [liked, setLiked] = useState(false)
-
+export const HeartIcon = ({ className, size = 30, liked, onClick }: HeartIconProps) => {
   return (
     <svg
-      onClick={() => setLiked(!liked)}
+      onClick={onClick}
       className={`${className ?? ''} hearticon`}
       width={size}
       height={size}
