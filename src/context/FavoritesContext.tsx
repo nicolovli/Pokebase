@@ -6,7 +6,7 @@ type FavoritesContextType = {
   toggleFavorite: (id: number) => void
 }
 
-const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined)
+export const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined)
 
 export const FavoritesProvider = ({ children }: { children: ReactNode }) => {
   const [favorites, setFavorites] = useState<number[]>(() => getFavorites())

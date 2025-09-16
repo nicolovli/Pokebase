@@ -2,20 +2,12 @@ import { useState } from 'react'
 import './homepage.css'
 import { SearchBar } from '../components/SearchBar'
 import { TypesButtonsContainer } from '../components/TypesButtonsContainer'
-import { PokeCard } from '../components/PokeCard'
 import { FilterButton } from '../components/FilterButton'
-import { useFavorites } from '../context/FavoritesContext'
-
-const POKEMON_IDS = Array.from({ length: 15 }, (_, i) => i + 1)
+import { PokemonListContainer } from '../components/PokemonListContainer'
 
 export const HomePage = () => {
-  const [, setSelectedTypes] = useState<string[]>([])
-  const { favorites } = useFavorites()
+  const [selectedTypes, setSelectedTypes] = useState<string[]>([])
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false)
-
-  const visiblePokemon = showFavoritesOnly
-    ? POKEMON_IDS.filter((id) => favorites.includes(id))
-    : POKEMON_IDS
 
   return (
     <main className="home">
@@ -39,9 +31,11 @@ export const HomePage = () => {
       </section>
 
       <section className="home__grid" aria-label="Card list">
-        {visiblePokemon.map((id) => (
-          <PokeCard key={id} id={id} />
-        ))}
+        <PokemonListContainer
+          key={selectedTypes.join('-') + (showFavoritesOnly ? '-fav' : '')}
+          selectedTypes={selectedTypes}
+          showFavoritesOnly={showFavoritesOnly}
+        />
       </section>
     </main>
   )

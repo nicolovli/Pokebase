@@ -8,11 +8,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { fetchPokemon } from '../_mock_/pokeApi'
 import { fetchPokemonTypes } from '../_mock_/fetchPokemonTypes'
 import { FavoritesProvider } from '../context/FavoritesContext'
+import { fetchPokemonList } from '../api/pokeApi'
 
 // Mock pokemon and types from queries
 vi.mock('../api/pokeApi', () => ({
   fetchPokemon,
   fetchPokemonTypes,
+  fetchPokemonList: vi.fn(),
+  fetchPokemonByTypeName: vi.fn(),
 }))
 
 const withProviders = (ui: React.ReactElement) => {
@@ -35,6 +38,13 @@ beforeEach(() => {
     name: 'pikachu',
     types: [{ type: { name: 'electric' } }],
     sprites: { front_default: 'pikachu.png' },
+  })
+  ;(fetchPokemonList as Mock).mockResolvedValue({
+    count: 20,
+    results: Array.from({ length: 9 }, (_, i) => ({
+      name: `p${i}`,
+      url: `.../${i + 1}/`,
+    })),
   })
 })
 
@@ -78,10 +88,10 @@ it('HomePage: per element — placeholder OR component assertions', async () => 
     within(sortRegion).queryByRole('listbox')
   expect(sortPlaceholder || sortControl).toBeTruthy()
 
-  // Waits for a card to be present and checks for 15 cards
-  await screen.findByRole('button', { name: /learn more/i })
+  // Waits for a card to be present and checks for 9 cards
+  await screen.findAllByRole('article')
 
   const articles = container.querySelectorAll('.home__grid article')
-  expect(articles.length).toBe(15)
-  expect(screen.getAllByText(/pikachu/i).length).toBe(15)
+  expect(articles.length).toBe(9)
+  expect(screen.getAllByText(/pikachu/i).length).toBe(9)
 })
