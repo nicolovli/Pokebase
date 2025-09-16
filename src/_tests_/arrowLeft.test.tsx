@@ -18,7 +18,7 @@ describe('ArrowLeft component', () => {
   })
 
   it('renders correctly', () => {
-    render(
+    const { asFragment } = render(
       <MemoryRouter initialEntries={['/pokemon/5']}>
         <Routes>
           <Route path="/pokemon/:id" element={<ArrowLeft />} />
@@ -26,6 +26,7 @@ describe('ArrowLeft component', () => {
       </MemoryRouter>,
     )
     expect(screen.getByTestId('arrow_left')).toBeInTheDocument()
+    expect(asFragment()).toMatchSnapshot()
   })
 
   it('navigates to previous id when clicked', () => {

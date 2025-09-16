@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`InformationPage > renders ArrowLeft, ArrowRight and PokeInfo components 1`] = `
+<DocumentFragment>
+  <div
+    id="informationPage"
+  >
+    <section
+      id="homeAndArrow"
+    >
+      <section
+        id="buttonHomepage"
+      >
+        <button
+          class="backbutton"
+          type="button"
+        >
+          Home
+        </button>
+      </section>
+      <section
+        id="arrow"
+      >
+        <div
+          data-testid="arrow-left"
+        >
+          ArrowLeft
+        </div>
+        <div
+          data-testid="arrow-right"
+        >
+          ArrowRight
+        </div>
+      </section>
+    </section>
+    <div
+      data-testid="poke-info"
+    >
+      PokeInfo
+    </div>
+  </div>
+</DocumentFragment>
+`;

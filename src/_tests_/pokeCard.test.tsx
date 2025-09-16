@@ -37,8 +37,9 @@ describe('PokeCard', () => {
   })
 
   it('renders loading state', () => {
-    renderWithProviders(<PokeCard id={25} />)
+    const { asFragment } = renderWithProviders(<PokeCard id={25} />)
     expect(screen.getByText('Loading...')).toBeInTheDocument()
+    expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders error state', async () => {

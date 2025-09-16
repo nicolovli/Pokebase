@@ -1,0 +1,185 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PokeInfo > renders loading state 1`] = `
+<DocumentFragment>
+  <p>
+    Loading...
+  </p>
+</DocumentFragment>
+`;
+
+exports[`PokeInfo > renders pokemon info after load 1`] = `
+<DocumentFragment>
+  <div
+    id="pokeInfoBox"
+  >
+    <div
+      id="image-wrapper"
+    >
+      <img
+        class="pokemonimg"
+        src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
+      />
+    </div>
+    <div
+      id="info-wrapper"
+    >
+      <div
+        id="header"
+      >
+        <p
+          id="pokemon-id"
+        >
+          #025
+        </p>
+        <div
+          id="titleSound"
+        >
+          <h2
+            id="pokemon-name"
+          >
+            pikachu
+          </h2>
+          <img
+            alt="Play Sound"
+            id="sound"
+            src="/src/assets/images/sound.png"
+          />
+        </div>
+      </div>
+      <div
+        id="cardType"
+      >
+        <button
+          aria-label="electric type"
+          class="type-button type-electric isUnselected"
+          disabled=""
+          type="button"
+        >
+          electric
+        </button>
+        <svg
+          class="heart-icon hearticon"
+          fill="none"
+          height="35"
+          viewBox="0 0 38 38"
+          width="35"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M30.4591 9.87575C32.9078 12.3246 33.0017 16.2651 30.672 18.8276L18.9992 31.6668L7.32786 18.8276C4.99825 16.2651 5.09208 12.3245 7.54093 9.87567C10.2752 7.14138 14.7784 7.39123 17.1941 10.4107L19 12.6674L20.8044 10.4105C23.2201 7.39098 27.7248 7.14146 30.4591 9.87575Z"
+            stroke="black"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+      </div>
+      <div
+        id="cardMeasure"
+      >
+        <p>
+          <strong>
+            Height
+          </strong>
+           0.4 m
+        </p>
+        <p>
+          <strong>
+            Weight
+          </strong>
+           6.0 kg
+        </p>
+      </div>
+      <span
+        class="title"
+      >
+        Stats
+      </span>
+      <div
+        id="cardStat"
+      >
+        <div
+          class="stat hp"
+        >
+          <span>
+            HP
+          </span>
+          <span>
+            35
+          </span>
+        </div>
+        <div
+          class="stat attack"
+        >
+          <span>
+            ATK
+          </span>
+          <span>
+            55
+          </span>
+        </div>
+        <div
+          class="stat defense"
+        >
+          <span>
+            DEF
+          </span>
+          <span>
+            40
+          </span>
+        </div>
+        <div
+          class="stat special-attack"
+        >
+          <span>
+            SpA
+          </span>
+          <span>
+            50
+          </span>
+        </div>
+        <div
+          class="stat special-defense"
+        >
+          <span>
+            SpD
+          </span>
+          <span>
+            50
+          </span>
+        </div>
+        <div
+          class="stat speed"
+        >
+          <span>
+            SPD
+          </span>
+          <span>
+            90
+          </span>
+        </div>
+      </div>
+      <span
+        class="title"
+      >
+        Abilities
+      </span>
+      <div
+        id="cardAbilities"
+      >
+        <span
+          class="ability"
+        >
+          static
+        </span>
+        <span
+          class="ability"
+        >
+          lightning-rod
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;

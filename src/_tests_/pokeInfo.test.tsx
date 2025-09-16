@@ -38,12 +38,13 @@ describe('PokeInfo', () => {
   })
 
   test('renders loading state', () => {
-    renderWithProviders(<PokeInfo />)
+    const { asFragment } = renderWithProviders(<PokeInfo />)
     expect(screen.getByText('Loading...')).toBeInTheDocument()
+    expect(asFragment()).toMatchSnapshot()
   })
 
   test('renders pokemon info after load', async () => {
-    renderWithProviders(<PokeInfo />)
+    const { asFragment } = renderWithProviders(<PokeInfo />)
 
     const pokemonName = await screen.findByText('pikachu')
     expect(pokemonName).toBeInTheDocument()
@@ -53,6 +54,7 @@ describe('PokeInfo', () => {
     expect(screen.getByText('35')).toBeInTheDocument()
     expect(screen.getByText('ATK')).toBeInTheDocument()
     expect(screen.getByText('static')).toBeInTheDocument()
+    expect(asFragment()).toMatchSnapshot()
   })
 
   let audioInstance: { src?: string; play: () => void } | undefined

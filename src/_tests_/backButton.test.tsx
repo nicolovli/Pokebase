@@ -4,9 +4,10 @@ import { BackButton } from '../components/BackButton'
 
 describe('BackButton', () => {
   it('renders correctly', () => {
-    render(<BackButton />)
+    const { asFragment } = render(<BackButton />)
     const button = screen.getByRole('button', { name: /home/i })
     expect(button).toBeInTheDocument()
+    expect(asFragment()).toMatchSnapshot()
   })
 
   it('redirects to "/" when clicked', () => {

@@ -25,7 +25,7 @@ vi.mock('../components/BackButton', async () => {
 
 describe('InformationPage', () => {
   it('renders ArrowLeft, ArrowRight and PokeInfo components', () => {
-    render(
+    const { asFragment } = render(
       <MemoryRouter>
         <InformationPage />
       </MemoryRouter>,
@@ -34,6 +34,8 @@ describe('InformationPage', () => {
     expect(screen.getByTestId('arrow-left')).toBeInTheDocument()
     expect(screen.getByTestId('arrow-right')).toBeInTheDocument()
     expect(screen.getByTestId('poke-info')).toBeInTheDocument()
+
+    expect(asFragment()).toMatchSnapshot()
   })
 
   it('Home button redirects to "/" when clicked', () => {

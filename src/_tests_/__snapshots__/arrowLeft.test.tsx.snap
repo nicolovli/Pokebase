@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ArrowLeft component > renders correctly 1`] = `
+<DocumentFragment>
+  <svg
+    data-testid="arrow_left"
+    fill="none"
+    height="50"
+    viewBox="0 0 105 105"
+    width="50"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g
+      clip-path="url(#clip0_2042_31)"
+    >
+      <path
+        d="M7.62939e-06 52.5C7.62939e-06 23.505 23.5051 0 52.5 0C81.495 0 105 23.505 105 52.5C105 81.4949 81.495 105 52.5 105C23.5051 105 7.62939e-06 81.4949 7.62939e-06 52.5Z"
+        fill="white"
+      />
+      <path
+        d="M72.6924 52.5H32.3078M32.3078 52.5L49.976 34.8317M32.3078 52.5L49.976 70.1683"
+        stroke="black"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3.88702"
+      />
+    </g>
+    <defs>
+      <clippath
+        id="clip0_2042_31"
+      >
+        <rect
+          fill="white"
+          height="105"
+          transform="matrix(-1 0 0 1 105 0)"
+          width="105"
+        />
+      </clippath>
+    </defs>
+  </svg>
+</DocumentFragment>
+`;
