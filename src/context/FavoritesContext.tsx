@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, ReactNode, useMemo } from 'react'
+import { createContext, useContext, useState, useCallback, useMemo, ReactNode } from 'react'
+import { getFavorites, addFavorite, removeFavorite } from '../lib/favorites'
 
 type FavoritesContextType = {
   favorites: number[]
@@ -8,11 +9,19 @@ type FavoritesContextType = {
 const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined)
 
 export const FavoritesProvider = ({ children }: { children: ReactNode }) => {
-  const [favorites, setFavorites] = useState<number[]>([])
+  const [favorites, setFavorites] = useState<number[]>(() => getFavorites())
 
-  const toggleFavorite = (id: number) => {
-    setFavorites((prev) => (prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]))
-  }
+  const toggleFavorite = useCallback((id: number) => {
+    setFavorites((prev) => {
+      if (prev.includes(id)) {
+        removeFavorite(id)
+        return prev.filter((fav) => fav !== id)
+      } else {
+        addFavorite(id)
+        return [...prev, id]
+      }
+    })
+  }, [])
 
   const value = useMemo(() => ({ favorites, toggleFavorite }), [favorites, toggleFavorite])
 
