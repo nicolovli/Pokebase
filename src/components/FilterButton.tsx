@@ -1,4 +1,4 @@
-import '../components/filterButton.css'
+import './filterButton.css'
 
 type FilterButtonProps = {
   showFavoritesOnly: boolean

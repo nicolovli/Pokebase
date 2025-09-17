@@ -1,4 +1,4 @@
-import '../components/backButton.css'
+import './backButton.css'
 
 export const BackButton = () => {
   return (

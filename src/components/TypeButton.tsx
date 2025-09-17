@@ -1,5 +1,5 @@
-import './TypeColors.css'
-import './TypeButton.css'
+import './typeColors.css'
+import './typeButton.css'
 
 /**
  * Props for TypeButton

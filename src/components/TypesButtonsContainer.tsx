@@ -2,7 +2,7 @@ import { useMemo, useState, useRef, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { fetchPokemonTypes } from '../api/pokeApi'
 import { TypeButton } from './TypeButton'
-import './TypesButtonsContainer.css'
+import './typesButtonsContainer.css'
 
 /**
  * Shape returned from API for each Pokémon type.
