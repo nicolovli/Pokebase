@@ -11,23 +11,23 @@ export const HomePage = () => {
 
   return (
     <main className="home">
-      <div className="home__brand" aria-hidden={false}>
+      <header className="home__brand">
         <img src="/src/assets/images/pokéBase_logo.png" alt="PokéBase logo" />
-      </div>
+      </header>
       <section className="home__search" aria-label="Search">
         <SearchBar />
       </section>
 
       <section className="home__toolbar" aria-label="Filters and sorting">
-        <div className="home__filterbar">
+        <nav className="home__filterbar">
           <TypesButtonsContainer onTypesChange={setSelectedTypes} />
-        </div>
-        <div className="home__sort">
+        </nav>
+        <section className="home__sort">
           <FilterButton
             showFavoritesOnly={showFavoritesOnly}
             onToggle={() => setShowFavoritesOnly((prev) => !prev)}
           />
-        </div>
+        </section>
       </section>
 
       <section className="home__grid" aria-label="Card list">

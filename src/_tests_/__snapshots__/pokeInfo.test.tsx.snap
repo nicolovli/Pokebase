@@ -10,21 +10,21 @@ exports[`PokeInfo > renders loading state 1`] = `
 
 exports[`PokeInfo > renders pokemon info after load 1`] = `
 <DocumentFragment>
-  <div
+  <article
     id="pokeInfoBox"
   >
-    <div
+    <figure
       id="image-wrapper"
     >
       <img
         class="pokemonimg"
         src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
       />
-    </div>
-    <div
+    </figure>
+    <section
       id="info-wrapper"
     >
-      <div
+      <header
         id="header"
       >
         <p
@@ -32,7 +32,7 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
         >
           #025
         </p>
-        <div
+        <span
           id="titleSound"
         >
           <h2
@@ -45,9 +45,9 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
             id="sound"
             src="/src/assets/images/sound.png"
           />
-        </div>
-      </div>
-      <div
+        </span>
+      </header>
+      <section
         id="cardType"
       >
         <button
@@ -74,8 +74,8 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
             stroke-width="2"
           />
         </svg>
-      </div>
-      <div
+      </section>
+      <span
         id="cardMeasure"
       >
         <p>
@@ -90,16 +90,16 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
           </strong>
            6.0 kg
         </p>
-      </div>
+      </span>
       <span
         class="title"
       >
         Stats
       </span>
-      <div
+      <section
         id="cardStat"
       >
-        <div
+        <span
           class="stat hp"
         >
           <span>
@@ -108,8 +108,8 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
           <span>
             35
           </span>
-        </div>
-        <div
+        </span>
+        <span
           class="stat attack"
         >
           <span>
@@ -118,8 +118,8 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
           <span>
             55
           </span>
-        </div>
-        <div
+        </span>
+        <span
           class="stat defense"
         >
           <span>
@@ -128,8 +128,8 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
           <span>
             40
           </span>
-        </div>
-        <div
+        </span>
+        <span
           class="stat special-attack"
         >
           <span>
@@ -138,8 +138,8 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
           <span>
             50
           </span>
-        </div>
-        <div
+        </span>
+        <span
           class="stat special-defense"
         >
           <span>
@@ -148,8 +148,8 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
           <span>
             50
           </span>
-        </div>
-        <div
+        </span>
+        <span
           class="stat speed"
         >
           <span>
@@ -158,14 +158,14 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
           <span>
             90
           </span>
-        </div>
-      </div>
+        </span>
+      </section>
       <span
         class="title"
       >
         Abilities
       </span>
-      <div
+      <section
         id="cardAbilities"
       >
         <span
@@ -178,8 +178,8 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
         >
           lightning-rod
         </span>
-      </div>
-    </div>
-  </div>
+      </section>
+    </section>
+  </article>
 </DocumentFragment>
 `;

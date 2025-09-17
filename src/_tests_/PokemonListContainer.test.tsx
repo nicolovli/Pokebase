@@ -6,7 +6,7 @@ import { vi } from 'vitest'
 
 // Mock the PokeCard component to simplify testing
 vi.mock('../components/PokeCard', () => ({
-  PokeCard: ({ id }) => <div data-testid={`poke-card-${id}`}>{`Pokemon ${id}`}</div>,
+  PokeCard: ({ id }) => <section data-testid={`poke-card-${id}`}>{`Pokemon ${id}`}</section>,
 }))
 
 const createWrapper = (favorites: number[] = []) => {

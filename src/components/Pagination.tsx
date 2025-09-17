@@ -12,7 +12,7 @@ export const Pagination = ({ currentPage, totalPages, onPageChange }: Pagination
   }
 
   return (
-    <div className="pagination">
+    <section className="pagination">
       <button
         type="button"
         onClick={() => onPageChange(currentPage - 1)}
@@ -30,6 +30,6 @@ export const Pagination = ({ currentPage, totalPages, onPageChange }: Pagination
       >
         Next
       </button>
-    </div>
+    </section>
   )
 }

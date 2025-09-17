@@ -79,15 +79,15 @@ export const PokeInfo = () => {
   if (isError) return <p>Not found</p>
 
   return (
-    <div id="pokeInfoBox">
-      <div id="image-wrapper">
+    <article id="pokeInfoBox">
+      <figure id="image-wrapper">
         <img className="pokemonimg" src={pokemon.sprites.front_default} />
-      </div>
+      </figure>
 
-      <div id="info-wrapper">
-        <div id="header">
+      <section id="info-wrapper">
+        <header id="header">
           <p id="pokemon-id">#{pokemon.id.toString().padStart(3, '0')}</p>
-          <div id="titleSound">
+          <span id="titleSound">
             <h2 id="pokemon-name">{pokemon.name}</h2>
             <img
               src={sound}
@@ -95,9 +95,9 @@ export const PokeInfo = () => {
               onClick={() => playSound(pokemon.cries.latest)}
               id="sound"
             />
-          </div>
-        </div>
-        <div id="cardType">
+          </span>
+        </header>
+        <section id="cardType">
           {pokemon.types.map((t) => (
             <TypeButton key={t.type.name} name={t.type.name} disabled />
           ))}
@@ -107,33 +107,33 @@ export const PokeInfo = () => {
             liked={isFavorite}
             onClick={() => toggleFavorite(pokemon.id)}
           />
-        </div>
-        <div id="cardMeasure">
+        </section>
+        <span id="cardMeasure">
           <p>
             <strong>Height</strong> {(pokemon.height / 10).toFixed(1)} m
           </p>
           <p>
             <strong>Weight</strong> {(pokemon.weight / 10).toFixed(1)} kg
           </p>
-        </div>
+        </span>
         <span className="title">Stats</span>
-        <div id="cardStat">
+        <section id="cardStat">
           {pokemon.stats.map((s) => (
-            <div key={s.stat.name} className={`stat ${s.stat.name}`}>
+            <span key={s.stat.name} className={`stat ${s.stat.name}`}>
               <span>{formatStateName(s.stat.name)}</span>
               <span>{s.base_stat}</span>
-            </div>
+            </span>
           ))}
-        </div>
+        </section>
         <span className="title">Abilities</span>
-        <div id="cardAbilities">
+        <section id="cardAbilities">
           {pokemon.abilities.map((a) => (
             <span key={a.ability.name} className="ability">
               {a.ability.name}
             </span>
           ))}
-        </div>
-      </div>
-    </div>
+        </section>
+      </section>
+    </article>
   )
 }

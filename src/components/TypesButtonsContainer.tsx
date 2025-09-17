@@ -94,18 +94,18 @@ export const TypesButtonsContainer = ({
   // Loading UI: keep skeleton count modest; announce via ARIA for assistive tech.
   if (isLoading) {
     return (
-      <div role="status" aria-live="polite" aria-busy="true" className="types-loading">
+      <section role="status" aria-live="polite" aria-busy="true" className="types-loading">
         {skeletonKeys.map((key) => (
-          <div key={key} className="skeleton-chip" />
+          <section key={key} className="skeleton-chip" />
         ))}
-      </div>
+      </section>
     )
   }
 
   // Error UI: provide a quick retry path; keep copy short and clear.
   if (error) {
     return (
-      <div role="alert" className="error-inline">
+      <section role="alert" className="error-inline">
         <span>Can't fetch types, try again</span>
         <button
           type="button"
@@ -115,16 +115,16 @@ export const TypesButtonsContainer = ({
         >
           Try again
         </button>
-      </div>
+      </section>
     )
   }
 
   const noneSelected = selected.size === 0
 
   return (
-    <div role="group" aria-label="Filter by Pokémon type">
+    <section role="group" aria-label="Filter by Pokémon type">
       {/* Desktop / tablet inline row (hidden via CSS at mobile sizes) */}
-      <div className="types-row">
+      <nav className="types-row">
         <button
           type="button"
           onClick={clearAll}
@@ -148,10 +148,10 @@ export const TypesButtonsContainer = ({
             />
           )
         })}
-      </div>
+      </nav>
 
       {/* Mobile trigger (visible at mobile sizes via CSS) */}
-      <div className="mobile-trigger" aria-hidden={false}>
+      <section className="mobile-trigger" aria-hidden={false}>
         <button
           ref={mobileTriggerRef}
           type="button"
@@ -162,10 +162,10 @@ export const TypesButtonsContainer = ({
         >
           Choose Types
         </button>
-      </div>
+      </section>
 
       {/* Modal */}
-      <div
+      <section
         className={`types-modal-backdrop ${isModalOpen ? 'isOpen' : ''}`}
         role="presentation"
         onClick={(e) => {
@@ -173,17 +173,17 @@ export const TypesButtonsContainer = ({
           if (e.target === e.currentTarget) setIsModalOpen(false)
         }}
       >
-        <div
+        <section
           role="dialog"
           aria-modal="true"
           aria-labelledby="types-modal-title"
           className={`types-modal ${isModalOpen ? 'isOpen' : ''}`}
         >
-          <div className="types-modal__header">
-            <div id="types-modal-title" className="types-modal__title">
+          <header className="types-modal__header">
+            <h2 id="types-modal-title" className="types-modal__title">
               Choose Types
-            </div>
-            <div>
+            </h2>
+            <section>
               <button
                 type="button"
                 className={`type-button clear ${noneSelected ? 'isDisabled' : ''}`}
@@ -201,11 +201,11 @@ export const TypesButtonsContainer = ({
               >
                 ✕
               </button>
-            </div>
-          </div>
+            </section>
+          </header>
 
-          <div className="types-modal__body">
-            <div className="types-grid">
+          <section className="types-modal__body">
+            <section className="types-grid">
               {sortedTypes.map((t) => {
                 const isSelected = selected.has(t.name.toLowerCase())
                 return (
@@ -218,10 +218,10 @@ export const TypesButtonsContainer = ({
                   />
                 )
               })}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+            </section>
+          </section>
+        </section>
+      </section>
+    </section>
   )
 }

@@ -30,8 +30,8 @@ export const PokeCard = ({ id }: PokeInfoProps) => {
 
   return (
     <article className="poke-card">
-      <div className="poke-card__header">
-        <div className="poke-types">
+      <header className="poke-card__header">
+        <section className="poke-types">
           {pokemon.types.map((t) => (
             <TypeButton key={t.type.name} name={t.type.name} disabled />
           ))}
@@ -41,15 +41,15 @@ export const PokeCard = ({ id }: PokeInfoProps) => {
             liked={isFavorite}
             onClick={() => toggleFavorite(id)}
           />
-        </div>
+        </section>
         <span className="poke-id">#{pokemon.id.toString().padStart(3, '0')}</span>
-      </div>
+      </header>
 
-      <div className="poke-card__body">
+      <section className="poke-card__body">
         <h2 className="poke-name">{pokemon.name}</h2>
-      </div>
+      </section>
 
-      <div className="poke-card__bottom">
+      <section className="poke-card__bottom">
         <button
           type="button"
           className="learn-more-btn"
@@ -58,7 +58,7 @@ export const PokeCard = ({ id }: PokeInfoProps) => {
           Learn More
         </button>
         <img className="poke-image" src={pokemon.sprites.front_default} alt={pokemon.name} />
-      </div>
+      </section>
     </article>
   )
 }

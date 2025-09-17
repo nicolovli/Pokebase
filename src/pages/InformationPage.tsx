@@ -6,7 +6,7 @@ import './informationPage.css'
 
 export const InformationPage = () => {
   return (
-    <div id="informationPage">
+    <section id="informationPage">
       <section id="homeAndArrow">
         <section id="buttonHomepage">
           <BackButton />
@@ -17,6 +17,6 @@ export const InformationPage = () => {
         </section>
       </section>
       <PokeInfo />
-    </div>
+    </section>
   )
 }

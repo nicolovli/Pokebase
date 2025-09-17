@@ -112,7 +112,7 @@ describe('PokeInfo', () => {
 
     renderWithProviders(<PokeInfo />)
 
-    const soundIcon = await screen.findByAltText('Play Sound')
+    const soundIcon = await screen.findByAltText('Play Sound', {}, { timeout: 1000 })
     await userEvent.click(soundIcon)
 
     expect(playMock).toHaveBeenCalled()

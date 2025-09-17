@@ -2,7 +2,7 @@
 
 exports[`InformationPage > renders ArrowLeft, ArrowRight and PokeInfo components 1`] = `
 <DocumentFragment>
-  <div
+  <section
     id="informationPage"
   >
     <section
@@ -21,23 +21,23 @@ exports[`InformationPage > renders ArrowLeft, ArrowRight and PokeInfo components
       <section
         id="arrow"
       >
-        <div
+        <section
           data-testid="arrow-left"
         >
           ArrowLeft
-        </div>
-        <div
+        </section>
+        <section
           data-testid="arrow-right"
         >
           ArrowRight
-        </div>
+        </section>
       </section>
     </section>
-    <div
+    <section
       data-testid="poke-info"
     >
       PokeInfo
-    </div>
-  </div>
+    </section>
+  </section>
 </DocumentFragment>
 `;

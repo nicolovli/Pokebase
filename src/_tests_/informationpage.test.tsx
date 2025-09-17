@@ -4,15 +4,15 @@ import { vi } from 'vitest'
 import { InformationPage } from '../pages/InformationPage'
 
 vi.mock('../components/ArrowLeft', () => ({
-  ArrowLeft: () => <div data-testid="arrow-left">ArrowLeft</div>,
+  ArrowLeft: () => <section data-testid="arrow-left">ArrowLeft</section>,
 }))
 
 vi.mock('../components/ArrowRight', () => ({
-  ArrowRight: () => <div data-testid="arrow-right">ArrowRight</div>,
+  ArrowRight: () => <section data-testid="arrow-right">ArrowRight</section>,
 }))
 
 vi.mock('../components/PokeInfo', () => ({
-  PokeInfo: () => <div data-testid="poke-info">PokeInfo</div>,
+  PokeInfo: () => <section data-testid="poke-info">PokeInfo</section>,
 }))
 
 vi.mock('../components/BackButton', async () => {

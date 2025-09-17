@@ -123,7 +123,7 @@ export const SearchBar = ({ placeholder = 'search eg, ditto or pikachu' }: Searc
   }
 
   return (
-    <div ref={wrapperRef} className="searchbar">
+    <section ref={wrapperRef} className="searchbar">
       <form role="search" aria-label="Search" onSubmit={handleSubmit} className="searchbar__form">
         <input
           aria-label="Search eg, ditto or pikachu"
@@ -141,9 +141,9 @@ export const SearchBar = ({ placeholder = 'search eg, ditto or pikachu' }: Searc
       </form>
 
       {isOpen && (
-        <div role="listbox" aria-label="Searchresults" className="searchbar__list">
+        <section role="listbox" aria-label="Searchresults" className="searchbar__list">
           {suggestions.map((s, i) => (
-            <div
+            <section
               key={s.id}
               role="option"
               aria-selected={i === activeIndex}
@@ -156,8 +156,8 @@ export const SearchBar = ({ placeholder = 'search eg, ditto or pikachu' }: Searc
                 const small = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s.id}.png`
                 const isLoaded = loadedIds.has(s.id)
                 return (
-                  <div className="searchbar__thumb" aria-hidden={false}>
-                    {!isLoaded && <div className="searchbar__placeholder" aria-hidden="true" />}
+                  <figure className="searchbar__thumb" aria-hidden={false}>
+                    {!isLoaded && <section className="searchbar__placeholder" aria-hidden="true" />}
                     <img
                       src={small}
                       loading="eager"
@@ -178,16 +178,16 @@ export const SearchBar = ({ placeholder = 'search eg, ditto or pikachu' }: Searc
                         })
                       }
                     />
-                  </div>
+                  </figure>
                 )
               })()}
-              <span className="searchbar__name">{s.name}</span>
+              <p className="searchbar__name">{s.name}</p>
               <strong className="searchbar__id">#{s.id}</strong>
-            </div>
+            </section>
           ))}
-        </div>
+        </section>
       )}
-    </div>
+    </section>
   )
 }
 
