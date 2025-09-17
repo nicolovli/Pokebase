@@ -162,7 +162,9 @@ export const SearchBar = ({ placeholder = 'search eg, ditto or pikachu' }: Searc
                       src={small}
                       loading="eager"
                       decoding="async"
-                      fetchPriority="high"
+                      ref={(el) => {
+                        if (el) el.setAttribute('fetchpriority', 'high')
+                      }}
                       alt={s.name}
                       width={42}
                       height={42}

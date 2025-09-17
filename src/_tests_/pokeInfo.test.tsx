@@ -95,6 +95,9 @@ describe('PokeInfo', () => {
     const alertMock = vi.fn()
     vi.stubGlobal('alert', alertMock)
 
+    const originalConsoleError = console.error
+    console.error = vi.fn()
+
     vi.stubGlobal(
       'Audio',
       class {
@@ -114,5 +117,7 @@ describe('PokeInfo', () => {
 
     expect(playMock).toHaveBeenCalled()
     expect(alertMock).toHaveBeenCalledWith('Audio not supported on this browser.')
+
+    console.error = originalConsoleError
   })
 })
