@@ -1,13 +1,18 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 import '@testing-library/jest-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { TypesButtonsContainer } from '../components/TypesButtonsContainer'
-import { fetchPokemonTypes } from '../_mock_/fetchPokemonTypes'
 
-vi.mock('../api/pokemonApi', () => ({
-  fetchPokemonTypes,
-}))
+vi.mock('../api/pokeApi', () => {
+  type TypesResp = { results: { name: string }[] }
+  return {
+    fetchPokemonTypes: vi.fn<() => Promise<TypesResp>>(),
+  }
+})
+
+import * as pokeApi from '../api/pokeApi'
 
 const mockTypes = [{ name: 'fire' }, { name: 'water' }, { name: 'grass' }]
 
@@ -24,7 +29,8 @@ describe('TypesButtonsContainer', () => {
   })
 
   test('shows loading skeletons then renders type buttons', async () => {
-    fetchPokemonTypes.mockResolvedValueOnce(mockTypes)
+    vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
+
     const queryClient = createTestQueryClient()
 
     render(
@@ -39,7 +45,7 @@ describe('TypesButtonsContainer', () => {
   })
 
   test('handles API error and can retry', async () => {
-    fetchPokemonTypes.mockRejectedValueOnce(new Error('API error'))
+    vi.mocked(pokeApi.fetchPokemonTypes).mockRejectedValueOnce(new Error('API error'))
     const queryClient = createTestQueryClient()
 
     render(
@@ -48,11 +54,12 @@ describe('TypesButtonsContainer', () => {
       </QueryClientProvider>,
     )
 
-    const retryBtn = await screen.findByRole('button', { name: /Clear/i })
+    const retryBtn = await screen.findByRole('button', { name: /Try again/i })
     expect(retryBtn).toBeInTheDocument()
 
-    fetchPokemonTypes.mockResolvedValueOnce(mockTypes)
-    fireEvent.click(retryBtn)
+    vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
+
+    await userEvent.click(retryBtn)
 
     const waterBtn = await screen.findByRole('button', { name: /water/i })
     expect(waterBtn).toBeInTheDocument()
@@ -60,7 +67,8 @@ describe('TypesButtonsContainer', () => {
 
   test('supports multi-select and emits changes to parent', async () => {
     const handleChange = vi.fn()
-    fetchPokemonTypes.mockResolvedValueOnce(mockTypes)
+    vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
+
     const queryClient = createTestQueryClient()
 
     render(
@@ -71,12 +79,12 @@ describe('TypesButtonsContainer', () => {
 
     const fireBtn = await screen.findByRole('button', { name: /fire/i })
     const waterBtn = await screen.findByRole('button', { name: /water/i })
-    fireEvent.click(fireBtn)
+    await userEvent.click(fireBtn)
     await waitFor(() => {
       expect(handleChange).toHaveBeenCalledWith(expect.arrayContaining(['fire']))
     })
 
-    fireEvent.click(waterBtn)
+    await userEvent.click(waterBtn)
     await waitFor(() => {
       expect(handleChange).toHaveBeenCalledWith(expect.arrayContaining(['fire', 'water']))
     })
@@ -88,7 +96,8 @@ describe('TypesButtonsContainer', () => {
   })
 
   test('respects initialSelected', async () => {
-    fetchPokemonTypes.mockResolvedValueOnce(mockTypes)
+    vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
+
     const queryClient = createTestQueryClient()
 
     render(

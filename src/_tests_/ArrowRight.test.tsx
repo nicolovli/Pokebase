@@ -1,6 +1,7 @@
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { ArrowRight } from '../components/ArrowRight'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 const mockNavigate = vi.fn()
 
@@ -29,7 +30,7 @@ describe('ArrowRight component', () => {
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('navigates to next id when clicked', () => {
+  it('navigates to next id when clicked', async () => {
     render(
       <MemoryRouter initialEntries={['/pokemon/5']}>
         <Routes>
@@ -38,7 +39,7 @@ describe('ArrowRight component', () => {
       </MemoryRouter>,
     )
 
-    fireEvent.click(screen.getByTestId('arrow_right'))
+    await userEvent.click(screen.getByTestId('arrow_right'))
     expect(mockNavigate).toHaveBeenCalledWith('/pokemon/6')
   })
 })

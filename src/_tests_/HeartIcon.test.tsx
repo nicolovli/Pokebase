@@ -1,6 +1,7 @@
 // hearticon.test.tsx
 import { describe, it, expect } from 'vitest'
-import { render, fireEvent } from '@testing-library/react'
+import { render } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { HeartIcon } from '../components/HeartIcon'
 
 describe('HeartIcon', () => {
@@ -35,11 +36,11 @@ describe('HeartIcon', () => {
     expect(svg?.getAttribute('fill')).toBe('none')
   })
 
-  it('calls onClick when clicked', () => {
+  it('calls onClick when clicked', async () => {
     const onClick = vi.fn()
     const { container } = render(<HeartIcon liked={false} onClick={onClick} />)
     const svg = container.querySelector('svg')
-    fireEvent.click(svg!)
+    await userEvent.click(svg!)
     expect(onClick).toHaveBeenCalledTimes(1)
   })
 })

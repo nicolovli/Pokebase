@@ -1,6 +1,7 @@
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { ArrowLeft } from '../components/ArrowLeft'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 const mockNavigate = vi.fn()
 
@@ -29,7 +30,7 @@ describe('ArrowLeft component', () => {
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('navigates to previous id when clicked', () => {
+  it('navigates to previous id when clicked', async () => {
     render(
       <MemoryRouter initialEntries={['/pokemon/5']}>
         <Routes>
@@ -38,11 +39,11 @@ describe('ArrowLeft component', () => {
       </MemoryRouter>,
     )
 
-    fireEvent.click(screen.getByTestId('arrow_left'))
+    await userEvent.click(screen.getByTestId('arrow_left'))
     expect(mockNavigate).toHaveBeenCalledWith('/pokemon/4')
   })
 
-  it('does not navigate if previous id <= 0', () => {
+  it('does not navigate if previous id <= 0', async () => {
     render(
       <MemoryRouter initialEntries={['/pokemon/1']}>
         <Routes>
@@ -51,7 +52,7 @@ describe('ArrowLeft component', () => {
       </MemoryRouter>,
     )
 
-    fireEvent.click(screen.getByTestId('arrow_left'))
+    await userEvent.click(screen.getByTestId('arrow_left'))
     expect(mockNavigate).not.toHaveBeenCalled()
   })
 })

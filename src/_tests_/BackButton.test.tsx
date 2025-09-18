@@ -1,6 +1,8 @@
-import { describe, it, expect } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { BackButton } from '../components/BackButton'
+import '@testing-library/jest-dom/vitest'
 
 describe('BackButton', () => {
   it('renders correctly', () => {
@@ -10,7 +12,7 @@ describe('BackButton', () => {
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('redirects to "/" when clicked', () => {
+  it('redirects to "/" when clicked', async () => {
     const assignMock = vi.fn()
     Object.defineProperty(window, 'location', {
       value: { assign: assignMock },
@@ -19,7 +21,7 @@ describe('BackButton', () => {
 
     render(<BackButton />)
     const button = screen.getByRole('button', { name: /home/i })
-    fireEvent.click(button)
+    await userEvent.click(button)
     expect(assignMock).toHaveBeenCalledWith('/')
   })
 })

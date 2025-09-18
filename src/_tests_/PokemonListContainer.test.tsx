@@ -1,4 +1,5 @@
-import { render, screen, waitFor, fireEvent } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { PokemonListContainer } from '../components/PokemonListContainer'
 import { FavoritesContext } from '../context/FavoritesContext'
@@ -85,7 +86,7 @@ describe('PokemonListContainer', () => {
       expect(screen.getByText('Pokemon 9')).toBeInTheDocument()
     })
 
-    fireEvent.click(screen.getByRole('button', { name: /next/i }))
+    await userEvent.click(screen.getByRole('button', { name: /next/i }))
 
     await waitFor(() => {
       expect(screen.getByText('Pokemon 18')).toBeInTheDocument()
@@ -172,7 +173,7 @@ describe('PokemonListContainer', () => {
     })
 
     // Go to the next page
-    fireEvent.click(screen.getByRole('button', { name: /next/i }))
+    await userEvent.click(screen.getByRole('button', { name: /next/i }))
 
     await waitFor(() => {
       // Should see the remaining 11 cards

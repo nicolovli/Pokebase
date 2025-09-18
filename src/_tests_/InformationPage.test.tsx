@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { vi } from 'vitest'
 import { InformationPage } from '../pages/InformationPage'
@@ -38,7 +39,7 @@ describe('InformationPage', () => {
     expect(asFragment()).toMatchSnapshot()
   })
 
-  it('Home button redirects to "/" when clicked', () => {
+  it('Home button redirects to "/" when clicked', async () => {
     const assignMock = vi.fn()
     Object.defineProperty(window, 'location', {
       value: { assign: assignMock },
@@ -52,7 +53,7 @@ describe('InformationPage', () => {
     )
 
     const button = screen.getByRole('button', { name: /home/i })
-    fireEvent.click(button)
+    await userEvent.click(button)
 
     expect(assignMock).toHaveBeenCalledWith('/')
   })

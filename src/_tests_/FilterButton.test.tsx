@@ -1,4 +1,5 @@
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi } from 'vitest'
 import { FilterButton } from '../components/FilterButton'
 
@@ -13,11 +14,11 @@ describe('FilterButton', () => {
     expect(screen.getByRole('button')).toHaveTextContent('Show All')
   })
 
-  it('calls onToggle when clicked', () => {
+  it('calls onToggle when clicked', async () => {
     const onToggle = vi.fn()
     render(<FilterButton showFavoritesOnly={false} onToggle={onToggle} />)
 
-    fireEvent.click(screen.getByRole('button'))
+    await userEvent.click(screen.getByRole('button'))
     expect(onToggle).toHaveBeenCalledTimes(1)
   })
 })

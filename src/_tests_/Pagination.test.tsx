@@ -1,6 +1,7 @@
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { vi } from 'vitest'
 import { Pagination } from '../components/Pagination'
+import userEvent from '@testing-library/user-event'
 
 describe('Pagination', () => {
   const onPageChange = vi.fn()
@@ -26,15 +27,15 @@ describe('Pagination', () => {
     expect(screen.getByRole('button', { name: /next/i })).toBeDisabled()
   })
 
-  it('calls onPageChange with the correct page when next is clicked', () => {
+  it('calls onPageChange with the correct page when next is clicked', async () => {
     render(<Pagination currentPage={2} totalPages={5} onPageChange={onPageChange} />)
-    fireEvent.click(screen.getByRole('button', { name: /next/i }))
+    await userEvent.click(screen.getByRole('button', { name: /next/i }))
     expect(onPageChange).toHaveBeenCalledWith(3)
   })
 
-  it('calls onPageChange with the correct page when previous is clicked', () => {
+  it('calls onPageChange with the correct page when previous is clicked', async () => {
     render(<Pagination currentPage={2} totalPages={5} onPageChange={onPageChange} />)
-    fireEvent.click(screen.getByRole('button', { name: /previous/i }))
+    await userEvent.click(screen.getByRole('button', { name: /previous/i }))
     expect(onPageChange).toHaveBeenCalledWith(1)
   })
 
