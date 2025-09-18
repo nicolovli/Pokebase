@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { vi } from 'vitest'
 import { InformationPage } from '../pages/InformationPage'
 
@@ -15,14 +15,6 @@ vi.mock('../components/ArrowRight', () => ({
 vi.mock('../components/PokeInfo', () => ({
   PokeInfo: () => <section data-testid="poke-info">PokeInfo</section>,
 }))
-
-vi.mock('../components/BackButton', async () => {
-  const actual = await vi.importActual('../components/BackButton')
-  return {
-    ...actual,
-    BackButton: actual.BackButton,
-  }
-})
 
 describe('InformationPage', () => {
   it('renders ArrowLeft, ArrowRight and PokeInfo components', () => {
@@ -41,21 +33,18 @@ describe('InformationPage', () => {
   })
 
   it('Home button redirects to "/" when clicked', async () => {
-    const assignMock = vi.fn()
-    Object.defineProperty(window, 'location', {
-      value: { assign: assignMock },
-      writable: true,
-    })
-
     render(
-      <MemoryRouter>
-        <InformationPage />
+      <MemoryRouter initialEntries={['/information/25']}>
+        <Routes>
+          <Route path="/information/25" element={<InformationPage />} />
+          <Route path="/" element={<div>Home Page</div>} />
+        </Routes>
       </MemoryRouter>,
     )
 
     const button = screen.getByRole('button', { name: /home/i })
     await userEvent.click(button)
 
-    expect(assignMock).toHaveBeenCalledWith('/')
+    expect(screen.getByText('Home Page')).toBeInTheDocument()
   })
 })
