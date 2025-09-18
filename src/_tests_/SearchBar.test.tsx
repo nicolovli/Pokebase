@@ -37,17 +37,20 @@ describe('SearchBar', () => {
   // and avoid managing timers manually.
 
   it('renders input with default placeholder', () => {
-    renderWithProviders(<SearchBar />)
+    const { asFragment } = renderWithProviders(<SearchBar />)
+    expect(asFragment()).toMatchSnapshot()
     const input = screen.getByRole('textbox')
     expect(input).toBeInTheDocument()
     expect(input).toHaveAttribute('placeholder', 'search eg, ditto or pikachu')
   })
 
   it('shows debounced suggestions with names, images and right-aligned #id', async () => {
-    renderWithProviders(<SearchBar />)
+    const { asFragment } = renderWithProviders(<SearchBar />)
     const input = screen.getByRole('textbox')
 
     await userEvent.type(input, 'pi')
+
+    expect(asFragment()).toMatchSnapshot()
 
     // Only results containing 'pi' should appear (pikachu, pidgey)
     const listbox = await screen.findByRole('listbox', undefined, { timeout: 3000 })

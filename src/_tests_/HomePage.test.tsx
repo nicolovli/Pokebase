@@ -48,6 +48,16 @@ beforeEach(() => {
   })
 })
 
+it('HomePage: loaded state matches snapshot (focused)', async () => {
+  const { HomePage } = await import('../pages/HomePage')
+  withProviders(<HomePage />)
+
+  await screen.findAllByRole('article')
+
+  const gridSection = screen.getByLabelText(/card list/i)
+  expect(gridSection).toMatchSnapshot()
+})
+
 it('HomePage: per element — placeholder OR component assertions', async () => {
   const { HomePage } = await import('../pages/HomePage')
   const { container } = withProviders(<HomePage />)

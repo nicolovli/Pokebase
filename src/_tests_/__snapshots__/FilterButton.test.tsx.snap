@@ -1,0 +1,34 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`FilterButton > calls onToggle when clicked 1`] = `
+<DocumentFragment>
+  <button
+    class="filterbutton"
+    type="button"
+  >
+    Sort by favorite
+  </button>
+</DocumentFragment>
+`;
+
+exports[`FilterButton > renders "Show All" when showFavoritesOnly is true 1`] = `
+<DocumentFragment>
+  <button
+    class="filterbutton"
+    type="button"
+  >
+    Show All
+  </button>
+</DocumentFragment>
+`;
+
+exports[`FilterButton > renders "Sort by favorite" when showFavoritesOnly is false 1`] = `
+<DocumentFragment>
+  <button
+    class="filterbutton"
+    type="button"
+  >
+    Sort by favorite
+  </button>
+</DocumentFragment>
+`;

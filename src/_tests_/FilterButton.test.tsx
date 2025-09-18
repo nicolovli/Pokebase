@@ -5,20 +5,24 @@ import { FilterButton } from '../components/FilterButton'
 
 describe('FilterButton', () => {
   it('renders "Sort by favorite" when showFavoritesOnly is false', () => {
-    render(<FilterButton showFavoritesOnly={false} onToggle={() => {}} />)
+    const { asFragment } = render(<FilterButton showFavoritesOnly={false} onToggle={() => {}} />)
     expect(screen.getByRole('button')).toHaveTextContent('Sort by favorite')
+    expect(asFragment()).toMatchSnapshot()
   })
 
   it('renders "Show All" when showFavoritesOnly is true', () => {
-    render(<FilterButton showFavoritesOnly={true} onToggle={() => {}} />)
+    const { asFragment } = render(<FilterButton showFavoritesOnly={true} onToggle={() => {}} />)
     expect(screen.getByRole('button')).toHaveTextContent('Show All')
+    expect(asFragment()).toMatchSnapshot()
   })
 
   it('calls onToggle when clicked', async () => {
     const onToggle = vi.fn()
-    render(<FilterButton showFavoritesOnly={false} onToggle={onToggle} />)
+    const { asFragment } = render(<FilterButton showFavoritesOnly={false} onToggle={onToggle} />)
 
     await userEvent.click(screen.getByRole('button'))
     expect(onToggle).toHaveBeenCalledTimes(1)
+
+    expect(asFragment()).toMatchSnapshot()
   })
 })

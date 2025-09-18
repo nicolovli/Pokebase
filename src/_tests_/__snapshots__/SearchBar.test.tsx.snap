@@ -1,0 +1,45 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SearchBar > renders input with default placeholder 1`] = `
+<DocumentFragment>
+  <section
+    class="searchbar"
+  >
+    <form
+      aria-label="Search"
+      class="searchbar__form"
+      role="search"
+    >
+      <input
+        aria-label="Search eg, ditto or pikachu"
+        class="searchbar__input"
+        name="search"
+        placeholder="search eg, ditto or pikachu"
+        value=""
+      />
+    </form>
+  </section>
+</DocumentFragment>
+`;
+
+exports[`SearchBar > shows debounced suggestions with names, images and right-aligned #id 1`] = `
+<DocumentFragment>
+  <section
+    class="searchbar"
+  >
+    <form
+      aria-label="Search"
+      class="searchbar__form"
+      role="search"
+    >
+      <input
+        aria-label="Search eg, ditto or pikachu"
+        class="searchbar__input"
+        name="search"
+        placeholder="search eg, ditto or pikachu"
+        value="pi"
+      />
+    </form>
+  </section>
+</DocumentFragment>
+`;
