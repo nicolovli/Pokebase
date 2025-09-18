@@ -43,7 +43,7 @@ exports[`PokeInfo > renders pokemon info after load 1`] = `
           <img
             alt="Play Sound"
             id="sound"
-            src="/src/assets/images/sound.png"
+            src="/project1/src/assets/images/sound.png"
           />
         </span>
       </header>
