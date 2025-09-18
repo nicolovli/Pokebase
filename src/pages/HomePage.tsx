@@ -5,6 +5,7 @@ import { SearchBar } from '../components/SearchBar'
 import { TypesButtonsContainer } from '../components/TypesButtonsContainer'
 import { FilterButton } from '../components/FilterButton'
 import { PokemonListContainer } from '../components/PokemonListContainer'
+import pokeBaseLogo from '/src/assets/images/pokéBase_logo.png'
 
 export const HomePage = () => {
   const [selectedTypes, setSelectedTypes] = useState<string[]>([])
@@ -16,7 +17,7 @@ export const HomePage = () => {
   return (
     <main className="home">
       <header className="home__brand">
-        <img src="/src/assets/images/pokéBase_logo.png" alt="PokéBase logo" />
+        <img src={pokeBaseLogo} alt="PokéBase logo" />
       </header>
       <section className="home__search" aria-label="Search">
         <SearchBar />
