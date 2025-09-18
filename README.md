@@ -1,6 +1,6 @@
 # PokéBase
 
-PokéBase er en React-basert applikasjon som viser informasjon om alle Pokémon, denne informasjonen lastes dynamisk fra et RestAPI.  
+PokéBase er en React-basert applikasjon som viser informasjon om alle Pokémon, denne informasjonen lastes dynamisk fra et [RestAPI](https://pokeapi.co/).
 Brukeren blir møtt med en hjemmeside hvor man blir presentert med ulike Pokémon som man kan velge i en liste bestående av 3x3 Pokémon i hvert sitt komponentkort.
 
 ![Homepage_laptop](/public/Homepage_laptop.png)
@@ -81,4 +81,23 @@ Andre metoder vi har brukt for å kvalitetsikre koden er bruk av en CI pipeline.
 
 ## Bruk av KI:
 
-I prosjektet har vi brukt kunstig intelligens gjennom ChatGPT til flere formål, blant annet for å ta stilling til valg, forklare hvordan vi benytter TanStack Query, og illustrere hvordan vi bruker snapshots. Vi har kvalitetssikret informasjonen og forslagene fra ChatGPT ved å dobbeltsjekke dokumentasjon for teknologiene vi bruker, samt gjennomføre research og diskutere med foreleser og studass. Ved å bruke ChatGPT på en strukturert og gjennomtenkt måte har vi kunnet lære mye, samtidig som vi har skrevet kode som fungerer godt og gir et profesjonelt og ryddig resultat i prosjektet. I tillegg er code review essensielt, da det sikrer at koden følger standarder satt i gruppen.
+I prosjektet har vi brukt kunstig intelligens gjennom ChatGPT til flere formål, blant annet for å ta stilling til valg: slik som det å forklare hvordan vi benytter TanStack Query, og illustrere hvordan vi bruker snapshots. Vi har kvalitetssikret informasjonen og forslagene fra ChatGPT ved å dobbeltsjekke dokumentasjon for teknologiene vi bruker, samt gjennomført research og diskutert med foreleser og studass. Ved å bruke ChatGPT på en strukturert og gjennomtenkt måte har vi kunnet lære mye, samtidig som vi har skrevet kode som fungerer godt og gir et profesjonelt og ryddig resultat i prosjektet. I tillegg er code review essensielt, da det sikrer at koden følger standarder satt i gruppen.
+
+## Andre relevante informasjon
+
+---
+
+Vi ønsker å presisere at vår opprinnelige plan var å utvikle koden i dev-branchen, og deretter overføre ferdigstilt kode til main. For å støtte denne arbeidsflyten satte vi derfor dev som default.
+
+Siden vi startet prosjektet før gruppene i emnet ble formelt etablert, fikk vi tilgang til et eksisterende repository tidlig i løpet. Da prosjektet offisielt ble startet, ble main satt som standard- og protected branch. Dette skjedde imidlertid etter at vi allerede hadde startet arbeidet i dev. Dette er grunnen til at hoveddelen av prosjektet vårt ligger i dev-branchen.
+
+Vi har avklart dette med emneansvarlig, og valgt å beholde strukturen slik for å unngå konflikter ved endring. I prosjekt 2 vil vi derfor bruke main som default, og forgreine oss videre fra en egen dev-branch.
+
+### Projektet er utviklet av:
+
+---
+
+- Sylvia Suet Wai Yung, <sylvia.yung@ntnu.no>
+- Jennica Duong, <jennica.duong@ntnu.no>
+- Gustav Skrefsrud, <gustaskr@stud.ntnu.no>
+- Nicolay Emil Fremstad Løvlie, <nelovlie@stud.ntnu.no>
