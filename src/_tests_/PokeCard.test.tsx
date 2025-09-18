@@ -6,9 +6,24 @@ import { PokeCard } from '../components/PokeCard'
 import { MemoryRouter } from 'react-router-dom'
 import { FavoritesProvider } from '../context/FavoritesContext'
 
+// Mocking of api calls and useNavigate to check navigation without actually changing routes
 vi.mock('../api/pokeApi', async () => {
   const { fetchPokemon } = await import('../_mock_/pokeApi')
   return { fetchPokemon }
+})
+
+const mockNavigate = vi.fn()
+
+vi.mock('react-router-dom', async () => {
+  const actual = await vi.importActual<typeof import('react-router-dom')>('react-router-dom')
+  return {
+    ...actual,
+    // Disabled lint warning due to it not liking 'use' prefix in useNavigate
+    // After discussing with studentassistant we decided to disable the lint warning for this line
+    // For more info go PR #75
+    // eslint-disable-next-line @eslint-react/hooks-extra/no-unnecessary-use-prefix
+    useNavigate: () => mockNavigate,
+  }
 })
 
 const createTestQueryClient = () =>
@@ -78,5 +93,16 @@ describe('PokeCard', () => {
     renderWithProviders(<PokeCard id={25} />)
     const learnMoreBtn = await screen.findByRole('button', { name: /learn more/i })
     await userEvent.click(learnMoreBtn)
+  })
+
+  it('clicking learn more button navigates to correct url', async () => {
+    mockNavigate.mockClear()
+
+    renderWithProviders(<PokeCard id={25} />)
+
+    const learnMoreBtn = await screen.findByRole('button', { name: /learn more/i })
+    await userEvent.click(learnMoreBtn)
+
+    expect(mockNavigate).toHaveBeenCalledWith('/pokemon/25')
   })
 })
