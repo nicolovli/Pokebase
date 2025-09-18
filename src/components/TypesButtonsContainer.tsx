@@ -2,6 +2,7 @@ import { useMemo, useState, useRef, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { fetchPokemonTypes } from '../api/pokeApi'
 import { TypeButton } from './TypeButton'
+import { useSessionStorage } from '../lib/useSessionStorage' // adjust path if needed
 import './typesButtonsContainer.css'
 
 /**
@@ -26,13 +27,24 @@ export const TypesButtonsContainer = ({
   onTypesChange,
   initialSelected = DEFAULT_SELECTED,
 }: TypesButtonsContainerProps) => {
-  // Normalize to lowercase so selection is case-insensitive and stable even if API casing changes.
-  const [selected, setSelected] = useState<Set<string>>(
-    () => new Set(initialSelected.map((t) => t.toLowerCase())),
+  // Normalize initial selections
+  const normalizedInitial = useMemo(
+    () => initialSelected.map((t) => t.toLowerCase()),
+    [initialSelected],
   )
+
+  // Persist across reloads per tab (array is JSON-friendly)
+  const [persisted, setPersisted] = useSessionStorage<string[]>(
+    'filters:selectedTypes',
+    normalizedInitial,
+  )
+
+  // Fast lookups without extra state (avoids lint issue)
+  const selectedSet = useMemo(() => new Set(persisted), [persisted])
+
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  // Keep refs for better focus management
+  // Focus mgmt
   const mobileTriggerRef = useRef<HTMLButtonElement | null>(null)
   const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null)
 
@@ -51,8 +63,8 @@ export const TypesButtonsContainer = ({
 
   // Bubble selection changes to parent
   useEffect(() => {
-    onTypesChange?.(Array.from(selected))
-  }, [selected, onTypesChange])
+    onTypesChange?.(persisted)
+  }, [persisted, onTypesChange])
 
   const sortedTypes = useMemo(
     () => [...types].sort((a, b) => a.name.localeCompare(b.name)),
@@ -61,18 +73,15 @@ export const TypesButtonsContainer = ({
 
   const toggleType = (name: string) => {
     const key = name.toLowerCase()
-    setSelected((prev) => {
+    setPersisted((prev) => {
       const next = new Set(prev)
-      if (next.has(key)) {
-        next.delete(key)
-      } else {
-        next.add(key)
-      }
-      return next
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return Array.from(next)
     })
   }
 
-  const clearAll = () => setSelected(new Set())
+  const clearAll = () => setPersisted([])
 
   useEffect(() => {
     if (isModalOpen) modalCloseBtnRef.current?.focus()
@@ -91,7 +100,6 @@ export const TypesButtonsContainer = ({
     }
   }, [isModalOpen])
 
-  // Loading UI: keep skeleton count modest; announce via ARIA for assistive tech.
   if (isLoading) {
     return (
       <section role="status" aria-live="polite" aria-busy="true" className="types-loading">
@@ -102,7 +110,6 @@ export const TypesButtonsContainer = ({
     )
   }
 
-  // Error UI: provide a quick retry path; keep copy short and clear.
   if (error) {
     return (
       <section role="alert" className="error-inline">
@@ -119,11 +126,11 @@ export const TypesButtonsContainer = ({
     )
   }
 
-  const noneSelected = selected.size === 0
+  const noneSelected = persisted.length === 0
 
   return (
     <section role="group" aria-label="Filter by Pokémon type">
-      {/* Desktop / tablet inline row (hidden via CSS at mobile sizes) */}
+      {/* Desktop / tablet inline row */}
       <nav className="types-row">
         <button
           type="button"
@@ -136,21 +143,20 @@ export const TypesButtonsContainer = ({
         </button>
 
         {sortedTypes.map((t) => {
-          const isSelected = selected.has(t.name.toLowerCase())
+          const isSelected = selectedSet.has(t.name.toLowerCase())
           return (
             <TypeButton
               key={t.name}
               name={t.name}
               selected={isSelected}
               onClick={() => toggleType(t.name)}
-              // Announce state changes to screen readers; keep copy consistent with locale
               ariaLabel={`${t.name} type ${isSelected ? 'selected' : 'not selected'}`}
             />
           )
         })}
       </nav>
 
-      {/* Mobile trigger (visible at mobile sizes via CSS) */}
+      {/* Mobile trigger */}
       <section className="mobile-trigger" aria-hidden={false}>
         <button
           ref={mobileTriggerRef}
@@ -169,7 +175,6 @@ export const TypesButtonsContainer = ({
         className={`types-modal-backdrop ${isModalOpen ? 'isOpen' : ''}`}
         role="presentation"
         onClick={(e) => {
-          // Close only when clicking the backdrop, not inside the dialog
           if (e.target === e.currentTarget) setIsModalOpen(false)
         }}
       >
@@ -207,7 +212,7 @@ export const TypesButtonsContainer = ({
           <section className="types-modal__body">
             <section className="types-grid">
               {sortedTypes.map((t) => {
-                const isSelected = selected.has(t.name.toLowerCase())
+                const isSelected = selectedSet.has(t.name.toLowerCase())
                 return (
                   <TypeButton
                     key={`modal-${t.name}`}

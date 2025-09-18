@@ -4,7 +4,10 @@ import { vi } from 'vitest'
 import '@testing-library/jest-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { TypesButtonsContainer } from '../components/TypesButtonsContainer'
+import { ReactNode } from 'react'
+import * as pokeApi from '../api/pokeApi'
 
+// IMPORTANT: mock the SAME module path the component imports
 vi.mock('../api/pokeApi', () => {
   type TypesResp = { results: { name: string }[] }
   return {
@@ -12,32 +15,27 @@ vi.mock('../api/pokeApi', () => {
   }
 })
 
-import * as pokeApi from '../api/pokeApi'
-
 const mockTypes = [{ name: 'fire' }, { name: 'water' }, { name: 'grass' }]
 
 const createTestQueryClient = () =>
   new QueryClient({
-    defaultOptions: {
-      queries: { retry: false },
-    },
+    defaultOptions: { queries: { retry: false } },
   })
+
+const renderWithRQ = (ui: ReactNode) =>
+  render(<QueryClientProvider client={createTestQueryClient()}>{ui}</QueryClientProvider>)
 
 describe('TypesButtonsContainer', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    // Key point: wipe persisted filters so initialSelected can take effect
+    sessionStorage.clear()
   })
 
   test('shows loading skeletons then renders type buttons', async () => {
     vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
 
-    const queryClient = createTestQueryClient()
-
-    render(
-      <QueryClientProvider client={queryClient}>
-        <TypesButtonsContainer />
-      </QueryClientProvider>,
-    )
+    renderWithRQ(<TypesButtonsContainer />)
 
     expect(screen.getByRole('status')).toBeInTheDocument()
     const fireBtn = await screen.findByRole('button', { name: /fire/i })
@@ -46,13 +44,7 @@ describe('TypesButtonsContainer', () => {
 
   test('handles API error and can retry', async () => {
     vi.mocked(pokeApi.fetchPokemonTypes).mockRejectedValueOnce(new Error('API error'))
-    const queryClient = createTestQueryClient()
-
-    render(
-      <QueryClientProvider client={queryClient}>
-        <TypesButtonsContainer />
-      </QueryClientProvider>,
-    )
+    renderWithRQ(<TypesButtonsContainer />)
 
     const retryBtn = await screen.findByRole('button', { name: /Try again/i })
     expect(retryBtn).toBeInTheDocument()
@@ -69,19 +61,14 @@ describe('TypesButtonsContainer', () => {
     const handleChange = vi.fn()
     vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
 
-    const queryClient = createTestQueryClient()
-
-    render(
-      <QueryClientProvider client={queryClient}>
-        <TypesButtonsContainer onTypesChange={handleChange} initialSelected={[]} />
-      </QueryClientProvider>,
-    )
+    renderWithRQ(<TypesButtonsContainer onTypesChange={handleChange} initialSelected={[]} />)
 
     const fireBtn = await screen.findByRole('button', { name: /fire/i })
     const waterBtn = await screen.findByRole('button', { name: /water/i })
+
     await userEvent.click(fireBtn)
     await waitFor(() => {
-      expect(handleChange).toHaveBeenCalledWith(expect.arrayContaining(['fire']))
+      expect(handleChange).toHaveBeenCalledWith(['fire'])
     })
 
     await userEvent.click(waterBtn)
@@ -89,22 +76,15 @@ describe('TypesButtonsContainer', () => {
       expect(handleChange).toHaveBeenCalledWith(expect.arrayContaining(['fire', 'water']))
     })
 
-    expect(handleChange).toHaveBeenCalledTimes(3)
-    expect(handleChange).toHaveBeenCalledWith([])
-    expect(handleChange).toHaveBeenCalledWith(expect.arrayContaining(['fire']))
-    expect(handleChange).toHaveBeenCalledWith(expect.arrayContaining(['fire', 'water']))
+    // First call on mount with [], then after each click
+    expect(handleChange.mock.calls[0][0]).toEqual([])
+    expect(handleChange.mock.calls[1][0]).toEqual(['fire'])
+    expect(new Set(handleChange.mock.calls[2][0])).toEqual(new Set(['fire', 'water']))
   })
 
   test('respects initialSelected', async () => {
     vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
-
-    const queryClient = createTestQueryClient()
-
-    render(
-      <QueryClientProvider client={queryClient}>
-        <TypesButtonsContainer initialSelected={['grass']} />
-      </QueryClientProvider>,
-    )
+    renderWithRQ(<TypesButtonsContainer initialSelected={['grass']} />)
 
     const grassBtn = await screen.findByRole('button', { name: /grass/i })
     expect(grassBtn).toHaveClass('isSelected')

@@ -29,6 +29,7 @@ const createWrapper = (favorites: number[] = []) => {
 describe('PokemonListContainer', () => {
   beforeEach(() => {
     vi.restoreAllMocks() // Reset mocks before each test
+    sessionStorage.clear()
   })
 
   it('renders the default paginated list of pokemon', async () => {

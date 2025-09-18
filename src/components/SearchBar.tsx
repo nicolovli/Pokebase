@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { fetchPokemonList } from '../api/pokeApi'
+import { useSessionStorage } from '../lib/useSessionStorage'
 import './searchbar.css'
 
 type SearchBarProps = {
@@ -22,7 +23,7 @@ type PokeListItem = { name: string; url: string }
 
 export const SearchBar = ({ placeholder = 'search eg, ditto or pikachu' }: SearchBarProps) => {
   const navigate = useNavigate()
-  const [term, setTerm] = useState('')
+  const [term, setTerm, resetTerm] = useSessionStorage<string>('search:term', '')
   const [open, setOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const [loadedIds, setLoadedIds] = useState<Set<number>>(() => new Set())
@@ -102,7 +103,10 @@ export const SearchBar = ({ placeholder = 'search eg, ditto or pikachu' }: Searc
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const pick = suggestions[activeIndex] ?? suggestions[0]
-    if (pick) navigate(`/pokemon/${pick.id}`)
+    if (pick) {
+      navigate(`/pokemon/${pick.id}`)
+      resetTerm()
+    }
   }
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -116,7 +120,10 @@ export const SearchBar = ({ placeholder = 'search eg, ditto or pikachu' }: Searc
     } else if (e.key === 'Enter') {
       e.preventDefault()
       const pick = suggestions[activeIndex] ?? suggestions[0]
-      if (pick) navigate(`/pokemon/${pick.id}`)
+      if (pick) {
+        navigate(`/pokemon/${pick.id}`)
+        resetTerm()
+      }
     } else if (e.key === 'Escape') {
       setOpen(false)
     }
@@ -149,7 +156,10 @@ export const SearchBar = ({ placeholder = 'search eg, ditto or pikachu' }: Searc
               aria-selected={i === activeIndex}
               onMouseEnter={() => setActiveIndex(i)}
               onMouseDown={(e) => e.preventDefault()}
-              onClick={() => navigate(`/pokemon/${s.id}`)}
+              onClick={() => {
+                navigate(`/pokemon/${s.id}`)
+                resetTerm()
+              }}
               className="searchbar__item"
             >
               {(() => {

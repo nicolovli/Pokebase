@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSessionStorage } from '../lib/useSessionStorage'
 import './homepage.css'
 import { SearchBar } from '../components/SearchBar'
 import { TypesButtonsContainer } from '../components/TypesButtonsContainer'
@@ -7,7 +8,10 @@ import { PokemonListContainer } from '../components/PokemonListContainer'
 
 export const HomePage = () => {
   const [selectedTypes, setSelectedTypes] = useState<string[]>([])
-  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false)
+  const [showFavoritesOnly, setShowFavoritesOnly] = useSessionStorage<boolean>(
+    'filters:showFavoritesOnly',
+    false,
+  )
 
   return (
     <main className="home">

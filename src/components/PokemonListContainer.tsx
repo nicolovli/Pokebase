@@ -1,9 +1,9 @@
 import { useQueries, useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
 import { useFavorites } from '../context/FavoritesContext'
 import { fetchPokemonByTypeName, fetchPokemonList, PokemonFromTypeResponse } from '../api/pokeApi'
 import { PokeCard } from './PokeCard'
 import { Pagination } from './Pagination'
+import { useSessionStorage } from '../lib/useSessionStorage'
 
 type PokemonListContainerProps = {
   selectedTypes: string[]
@@ -23,7 +23,7 @@ export const PokemonListContainer = ({
   showFavoritesOnly,
 }: PokemonListContainerProps) => {
   const { favorites } = useFavorites()
-  const [currentPage, setCurrentPage] = useState(1)
+  const [currentPage, setCurrentPage] = useSessionStorage<number>('currentPage', 1)
 
   const { data: allPokemonData, isLoading: isLoadingAllPokemon } = useQuery({
     queryKey: ['pokemon-list', currentPage],

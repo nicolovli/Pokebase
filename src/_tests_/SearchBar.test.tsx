@@ -30,6 +30,9 @@ const renderWithProviders = (ui: React.ReactElement) => {
 }
 
 describe('SearchBar', () => {
+  beforeEach(() => {
+    sessionStorage.clear()
+  })
   // Keep real timers to let Testing Library's async utilities poll naturally
   // and avoid managing timers manually.
 
