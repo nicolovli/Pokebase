@@ -7,18 +7,18 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { FavoritesProvider } from '../context/FavoritesContext'
 import { ReactNode } from 'react'
 
-// Create a fresh QueryClient for each test to avoid cache pollution
-const createTestQueryClient = () =>
+// Create a fresh QueryClient for each it to avoid cache pollution
+const createitQueryClient = () =>
   new QueryClient({
     defaultOptions: {
       queries: {
-        retry: false, // disable retries to avoid unwanted delays in tests
+        retry: false, // disable retries to avoid unwanted delays in its
       },
     },
   })
 
 const renderWithProviders = (ui: ReactNode) => {
-  const queryClient = createTestQueryClient()
+  const queryClient = createitQueryClient()
   return render(
     <QueryClientProvider client={queryClient}>
       <FavoritesProvider>
@@ -37,13 +37,13 @@ describe('PokeInfo', () => {
     vi.clearAllMocks()
   })
 
-  test('renders loading state', () => {
+  it('renders loading state', () => {
     const { asFragment } = renderWithProviders(<PokeInfo />)
     expect(screen.getByText('Loading...')).toBeInTheDocument()
     expect(asFragment()).toMatchSnapshot()
   })
 
-  test('renders pokemon info after load', async () => {
+  it('renders pokemon info after load', async () => {
     const { asFragment } = renderWithProviders(<PokeInfo />)
 
     const pokemonName = await screen.findByText('pikachu')
@@ -61,10 +61,10 @@ describe('PokeInfo', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    audioInstance = undefined // reset before each test
+    audioInstance = undefined // reset before each it
   })
 
-  test('plays sound when clicking sound icon', async () => {
+  it('plays sound when clicking sound icon', async () => {
     const playMock = vi.fn().mockResolvedValue(undefined)
 
     vi.stubGlobal(
@@ -90,7 +90,7 @@ describe('PokeInfo', () => {
     )
   })
 
-  test('shows alert when audio play fails', async () => {
+  it('shows alert when audio play fails', async () => {
     const playMock = vi.fn().mockRejectedValue(new Error('fail'))
     const alertMock = vi.fn()
     vi.stubGlobal('alert', alertMock)

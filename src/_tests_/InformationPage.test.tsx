@@ -35,6 +35,7 @@ describe('InformationPage', () => {
     expect(screen.getByTestId('arrow-left')).toBeInTheDocument()
     expect(screen.getByTestId('arrow-right')).toBeInTheDocument()
     expect(screen.getByTestId('poke-info')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /home/i })).toBeInTheDocument()
 
     expect(asFragment()).toMatchSnapshot()
   })

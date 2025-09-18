@@ -32,7 +32,7 @@ describe('TypesButtonsContainer', () => {
     sessionStorage.clear()
   })
 
-  test('shows loading skeletons then renders type buttons', async () => {
+  it('shows loading skeletons then renders type buttons', async () => {
     vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
 
     renderWithRQ(<TypesButtonsContainer />)
@@ -42,7 +42,7 @@ describe('TypesButtonsContainer', () => {
     expect(fireBtn).toBeInTheDocument()
   })
 
-  test('handles API error and can retry', async () => {
+  it('handles API error and can retry', async () => {
     vi.mocked(pokeApi.fetchPokemonTypes).mockRejectedValueOnce(new Error('API error'))
     renderWithRQ(<TypesButtonsContainer />)
 
@@ -57,7 +57,7 @@ describe('TypesButtonsContainer', () => {
     expect(waterBtn).toBeInTheDocument()
   })
 
-  test('supports multi-select and emits changes to parent', async () => {
+  it('supports multi-select and emits changes to parent', async () => {
     const handleChange = vi.fn()
     vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
 
@@ -82,7 +82,7 @@ describe('TypesButtonsContainer', () => {
     expect(new Set(handleChange.mock.calls[2][0])).toEqual(new Set(['fire', 'water']))
   })
 
-  test('respects initialSelected', async () => {
+  it('respects initialSelected', async () => {
     vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
     renderWithRQ(<TypesButtonsContainer initialSelected={['grass']} />)
 
