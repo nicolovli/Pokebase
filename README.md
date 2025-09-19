@@ -1,5 +1,7 @@
 # PokéBase
 
+Nettsiden: http://it2810-01.idi.ntnu.no/project1
+
 PokéBase er en React-basert applikasjon som viser informasjon om alle Pokémon, denne informasjonen lastes dynamisk fra et [RestAPI](https://pokeapi.co/).
 Brukeren blir møtt med en hjemmeside hvor man blir presentert med ulike Pokémon som man kan velge i en liste bestående av 3x3 Pokémon i hvert sitt komponentkort.
 
