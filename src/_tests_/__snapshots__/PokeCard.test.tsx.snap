@@ -2,8 +2,36 @@
 
 exports[`PokeCard > renders loading state 1`] = `
 <DocumentFragment>
-  <p>
-    Loading...
-  </p>
+  <article
+    class="poke-card placeholder"
+  >
+    <header
+      class="poke-card__header"
+    >
+      <span
+        class="placeholder-type-buttons shimmer"
+      />
+      <span
+        class="placeholder-id shimmer"
+      />
+    </header>
+    <section
+      class="poke-card__body"
+    >
+      <span
+        class="placeholder-name shimmer"
+      />
+    </section>
+    <section
+      class="poke-card__bottom"
+    >
+      <span
+        class="placeholder-btn shimmer"
+      />
+      <span
+        class="placeholder-image shimmer"
+      />
+    </section>
+  </article>
 </DocumentFragment>
 `;

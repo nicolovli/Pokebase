@@ -1,3 +1,4 @@
+import { useActivationKey } from '../lib/hooks'
 import './heartIcon.css'
 
 type HeartIconProps = {
@@ -7,13 +8,21 @@ type HeartIconProps = {
   onClick: () => void
 }
 
+// Heart icon component to represent favorite status
 export const HeartIcon = ({ className, size = 30, liked, onClick }: HeartIconProps) => {
+  const handleKeyDown = useActivationKey(onClick)
+
   return (
     <svg
       onClick={onClick}
+      onKeyDown={handleKeyDown}
       className={`${className ?? ''} hearticon`}
       width={size}
       height={size}
+      role="button"
+      tabIndex={0}
+      aria-pressed={liked}
+      aria-label={liked ? 'Remove from favorites' : 'Add to favorites'}
       viewBox="0 0 38 38"
       fill={liked ? 'pink' : 'none'}
       xmlns="http://www.w3.org/2000/svg"

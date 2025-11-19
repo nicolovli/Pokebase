@@ -1,0 +1,195 @@
+#pokeInfoBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: var(--radius-2xl);
+  background: white;
+  width: 80%;
+  padding: var(--space-4) var(--space-6);
+  max-width: 75rem;
+}
+
+#info-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.title {
+  font-weight: bold;
+  text-transform: capitalize;
+  font-size: x-large;
+}
+
+.pokemonimg {
+  display: flex;
+  align-items: center;
+}
+
+#image-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+#header {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-2);
+}
+
+#pokemon-id {
+  font-weight: bold;
+  margin: 0;
+}
+
+#pokemon-name {
+  font-size: 2.5rem;
+  margin: 0;
+  text-transform: capitalize;
+  font-family: 'Kumbh Sans';
+}
+
+#titleSound {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#sound {
+  width: 2.8rem;
+  height: 2.5rem;
+  cursor: pointer;
+  margin-left: auto;
+  background: none;
+  border: none;
+}
+
+.sound-btn {
+  width: 2rem;
+  height: 2rem;
+}
+
+#cardType {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Disables pointer events: hover and click */
+#cardType .type-button {
+  pointer-events: none;
+
+  /* Removes opacity when unselected - overrides the styling used on TypeButtons */
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.heartimg {
+  width: 2rem;
+  margin-left: auto;
+}
+
+#cardMeasure {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+#cardMeasure p {
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-xs);
+  width: 40%;
+  background-color: ghostwhite;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#cardStat {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.stat {
+  padding: var(--space-2) 0.7rem;
+  border-radius: var(--radius-xs);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat span:first-child {
+  font-weight: bold;
+}
+
+.stat.hp {
+  background-color: #df2140;
+}
+
+.stat.attack {
+  background-color: #ff994d;
+}
+
+.stat.defense {
+  background-color: #eecd3d;
+}
+
+.stat.special-attack {
+  background-color: #85ddff;
+}
+
+.stat.special-defense {
+  background-color: #96da83;
+}
+
+.stat.speed {
+  background-color: #fb94a8;
+}
+
+#cardAbilities {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  text-transform: capitalize;
+  font-weight: bold;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ability {
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-xs);
+  width: 40%;
+  background-color: ghostwhite;
+  display: flex;
+  justify-content: center;
+}
+
+/* Responsive */
+/* Small desktop */
+@media (min-width: 1024px) {
+  #pokeInfoBox {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  #image-wrapper {
+    flex: 1;
+    justify-content: center;
+    display: flex;
+  }
+
+  #info-wrapper {
+    flex: 0 1 31.25rem;
+    padding: var(--space-20);
+  }
+}
+
+/* Tablet horizontal */
+@media (min-width: 600px) {
+  #info-wrapper {
+    flex: 0 1 31.25rem;
+    padding: var(--space-12, 3rem); /* fallback if --space-12 not defined */
+  }
+}

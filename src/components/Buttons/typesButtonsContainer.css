@@ -1,0 +1,136 @@
+.mobile-trigger {
+  display: none;
+}
+
+.choose-types {
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.types-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .types-row {
+    display: none;
+  }
+  .mobile-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+}
+
+/* ---------- Modal ---------- */
+.types-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.types-modal-backdrop.isOpen {
+  display: flex;
+}
+
+.types-modal {
+  width: min(400px, 92vw);
+  margin-top: 2rem;
+  max-height: 80vh;
+  background: rgb(237, 237, 237);
+  color: var(--color-text-invert);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transform: translateY(var(--space-2));
+  opacity: 0;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.types-modal.isOpen {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.types-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3_5) var(--space-4);
+}
+
+.types-modal__title {
+  font-weight: 700;
+  color: black;
+  font-size: var(--font-size-base);
+}
+
+.types-modal__body {
+  padding: 0rem 2rem 3rem 2rem;
+  overflow: auto;
+}
+
+/* Two-column grid of type buttons */
+.types-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+/* Make TypeButton chips expand full width nicely inside grid */
+.types-grid .type-button {
+  width: 100%;
+  margin: 0;
+  justify-content: center;
+}
+
+/* Footer actions */
+.types-modal__footer {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  justify-content: flex-end;
+}
+
+/* Simple close icon button */
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: black;
+  padding: var(--space-1_5) var(--space-2);
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+}
+.icon-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Keep your Clear variants */
+.type-button.clear {
+  background-color: transparent;
+}
+
+.type-button.clear:hover {
+  text-decoration: underline;
+}
+
+.type-button.clear.isDisabled {
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* Optional: prevent body scroll when modal open (toggle this class on <body>) */
+body.types-modal-open {
+  overflow: hidden;
+}

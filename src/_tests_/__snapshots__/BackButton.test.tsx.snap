@@ -3,7 +3,8 @@
 exports[`BackButton > renders correctly 1`] = `
 <DocumentFragment>
   <button
-    class="backbutton"
+    aria-label="home button"
+    class="backbutton clickable"
     type="button"
   >
     Home

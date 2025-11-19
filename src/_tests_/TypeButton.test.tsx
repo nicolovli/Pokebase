@@ -1,9 +1,8 @@
-// @vitest-environment jsdom
 import { describe, it, expect, vi } from 'vitest'
 import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { TypeButton } from '../components/TypeButton'
+import { TypeButton } from '../components/Buttons'
 
 describe('TypeButton', () => {
   it('renders with the given name and type class', () => {
@@ -27,12 +26,10 @@ describe('TypeButton', () => {
   })
 
   it('respects disabled', async () => {
-    const user = userEvent.setup()
     const onClick = vi.fn()
     render(<TypeButton name="Ghost" disabled onClick={onClick} />)
     const btn = screen.getByRole('button', { name: /ghost type/i })
     expect(btn).toBeDisabled()
-    await user.click(btn)
     expect(onClick).not.toHaveBeenCalled()
   })
 

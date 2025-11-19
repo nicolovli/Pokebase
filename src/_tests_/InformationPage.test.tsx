@@ -2,17 +2,10 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { vi } from 'vitest'
-import { InformationPage } from '../pages/InformationPage'
+import { InformationPage } from '../pages'
 
-vi.mock('../components/ArrowLeft', () => ({
-  ArrowLeft: () => <section data-testid="arrow-left">ArrowLeft</section>,
-}))
-
-vi.mock('../components/ArrowRight', () => ({
-  ArrowRight: () => <section data-testid="arrow-right">ArrowRight</section>,
-}))
-
-vi.mock('../components/PokeInfo', () => ({
+// Mock only the InfoCard barrel to avoid react-query usage in PokeInfo
+vi.mock('../components/InfoCard', () => ({
   PokeInfo: () => <section data-testid="poke-info">PokeInfo</section>,
 }))
 
@@ -24,8 +17,9 @@ describe('InformationPage', () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByTestId('arrow-left')).toBeInTheDocument()
-    expect(screen.getByTestId('arrow-right')).toBeInTheDocument()
+    // Arrows are rendered from Buttons barrel (real components)
+    expect(screen.getByTestId('arrow_left')).toBeInTheDocument()
+    expect(screen.getByTestId('arrow_right')).toBeInTheDocument()
     expect(screen.getByTestId('poke-info')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /home/i })).toBeInTheDocument()
 

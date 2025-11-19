@@ -5,6 +5,19 @@ exports[`InformationPage > renders ArrowLeft, ArrowRight and PokeInfo components
   <section
     id="informationPage"
   >
+    <header
+      class="header"
+    >
+      <span
+        class="header_logo"
+      >
+        <img
+          alt="Pokédex logo"
+          aria-label="logo"
+          src="/project1/src/assets/images/pok%C3%A9Base_logo.png"
+        />
+      </span>
+    </header>
     <section
       id="homeAndArrow"
     >
@@ -12,7 +25,8 @@ exports[`InformationPage > renders ArrowLeft, ArrowRight and PokeInfo components
         id="buttonHomepage"
       >
         <button
-          class="backbutton"
+          aria-label="home button"
+          class="backbutton clickable"
           type="button"
         >
           Home
@@ -21,16 +35,86 @@ exports[`InformationPage > renders ArrowLeft, ArrowRight and PokeInfo components
       <section
         id="arrow"
       >
-        <section
-          data-testid="arrow-left"
+        <svg
+          aria-label="left arrow"
+          class="clickable"
+          data-testid="arrow_left"
+          fill="none"
+          height="50"
+          role="button"
+          tabindex="0"
+          viewBox="0 0 105 105"
+          width="50"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          ArrowLeft
-        </section>
-        <section
-          data-testid="arrow-right"
+          <g
+            clip-path="url(#clip0_2042_31)"
+          >
+            <path
+              d="M7.62939e-06 52.5C7.62939e-06 23.505 23.5051 0 52.5 0C81.495 0 105 23.505 105 52.5C105 81.4949 81.495 105 52.5 105C23.5051 105 7.62939e-06 81.4949 7.62939e-06 52.5Z"
+              fill="white"
+            />
+            <path
+              d="M72.6924 52.5H32.3078M32.3078 52.5L49.976 34.8317M32.3078 52.5L49.976 70.1683"
+              stroke="black"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="3.88702"
+            />
+          </g>
+          <defs>
+            <clippath
+              id="clip0_2042_31"
+            >
+              <rect
+                fill="white"
+                height="105"
+                transform="matrix(-1 0 0 1 105 0)"
+                width="105"
+              />
+            </clippath>
+          </defs>
+        </svg>
+        <svg
+          aria-label="right arrow"
+          class="clickable"
+          data-testid="arrow_right"
+          fill="none"
+          height="50"
+          role="button"
+          tabindex="0"
+          viewBox="0 0 105 105"
+          width="50"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          ArrowRight
-        </section>
+          <g
+            clip-path="url(#clip0_2042_31)"
+          >
+            <path
+              d="M105 52.5C105 23.505 81.4949 0 52.5 0C23.505 0 0 23.505 0 52.5C0 81.4949 23.505 105 52.5 105C81.4949 105 105 81.4949 105 52.5Z"
+              fill="white"
+            />
+            <path
+              d="M32.3076 52.5H72.6922M72.6922 52.5L55.024 34.8317M72.6922 52.5L55.024 70.1683"
+              stroke="black"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="3.88702"
+            />
+          </g>
+          <defs>
+            <clippath
+              id="clip0_2042_25"
+            >
+              <rect
+                fill="white"
+                height="105"
+                transform="matrix(-1 0 0 1 105 0)"
+                width="105"
+              />
+            </clippath>
+          </defs>
+        </svg>
       </section>
     </section>
     <section

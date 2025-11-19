@@ -8,6 +8,7 @@ exports[`SearchBar > renders input with default placeholder 1`] = `
     <form
       aria-label="Search"
       class="searchbar__form"
+      name="search"
       role="search"
     >
       <input
@@ -30,6 +31,7 @@ exports[`SearchBar > shows debounced suggestions with names, images and right-al
     <form
       aria-label="Search"
       class="searchbar__form"
+      name="search"
       role="search"
     >
       <input

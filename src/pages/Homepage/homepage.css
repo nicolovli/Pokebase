@@ -1,0 +1,112 @@
+.home {
+  width: min(1500px, 94%);
+  margin: 1.5rem auto 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--space-3), 2vw, var(--space-7));
+}
+
+/* Big brand logo centered above search */
+.home__brand {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: clamp(var(--space-1_5), 1.2vw, var(--space-3_5));
+}
+.home__brand img {
+  width: clamp(220px, 34vw, 520px);
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.12));
+}
+
+/* Search (flex row) */
+.home__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.shell {
+  background: #ffffff;
+  border: 2px dashed #e3e3e3;
+  color: #9a9a9a;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+}
+/* Any direct child inside search stretches and gets height */
+.home__search > * {
+  flex: 1 1 auto;
+  min-height: clamp(var(--space-16), 5vw, var(--space-22));
+}
+
+/* Toolbar */
+.home__toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2_5);
+}
+
+/* Single long filter bar (drop-in component) */
+.home__filterbar {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.home__filterbar > * {
+  width: 100%;
+  min-height: clamp(3.25rem, 3.5vw, var(--space-20));
+  border-radius: var(--radius-md);
+}
+
+/* Chips: horizontal scroll on mobile */
+/* (chips removed in shell) */
+
+.home__sort {
+  align-self: flex-end;
+  flex: 0 0 auto; /* don't shrink */
+}
+
+/* Grid area */
+.home__grid {
+  display: grid;
+  grid-template-columns: 1fr; /* mobile first: 1 column */
+  gap: clamp(var(--space-5), 2.4vw, var(--space-8));
+  margin-top: var(--space-2);
+}
+
+.shell--card {
+  min-height: clamp(13.75rem, 20vw, 18.75rem);
+  border-radius: var(--radius-xl);
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .home__toolbar {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  /* Make filter bar stretch up to the sort pill */
+  .home__filterbar {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .home__chips {
+    overflow: visible;
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+  .home__grid {
+    grid-template-columns: repeat(2, minmax(320px, 1fr));
+  }
+}
+
+/*desktop: max 3 columns, just larger cards */
+@media (min-width: 1280px) {
+  .home__grid {
+    grid-template-columns: repeat(3, minmax(380px, 1fr));
+  }
+}

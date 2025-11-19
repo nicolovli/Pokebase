@@ -1,45 +1,50 @@
-import { useQueries, useQuery } from '@tanstack/react-query'
-import { useFavorites } from '../context/FavoritesContext'
-import { fetchPokemonByTypeName, fetchPokemonList, PokemonFromTypeResponse } from '../api/pokeApi'
-import { PokeCard } from './PokeCard'
+import { useEffect, useRef } from 'react'
+import { PokeCard } from './InfoCard'
 import { Pagination } from './Pagination'
-import { useSessionStorage } from '../lib/useSessionStorage'
+import { useFavorites } from '../lib'
+import './pokemonListContainer.css'
+import { useFilteredPokemon, usePaginatedPokemon } from '../lib/hooks'
 
-type PokemonListContainerProps = {
+type Props = {
   selectedTypes: string[]
   showFavoritesOnly: boolean
 }
 
-const ITEMS_PER_PAGE = 9
+const arraysEqual = (a: string[], b: string[]) =>
+  a.length === b.length && a.every((v, i) => v === b[i])
 
-// Helper to extract Pokémon ID from URL
-const getPokemonIdFromUrl = (url: string): number => {
-  const parts = url.split('/').filter(Boolean)
-  return parseInt(parts[parts.length - 1], 10)
-}
-
-export const PokemonListContainer = ({
-  selectedTypes,
-  showFavoritesOnly,
-}: PokemonListContainerProps) => {
+export const PokemonListContainer = ({ selectedTypes, showFavoritesOnly }: Props) => {
   const { favorites } = useFavorites()
-  const [currentPage, setCurrentPage] = useSessionStorage<number>('currentPage', 1)
+  const paginatedData = usePaginatedPokemon()
+  const { currentPage, setCurrentPage } = paginatedData
 
-  const { data: allPokemonData, isLoading: isLoadingAllPokemon } = useQuery({
-    queryKey: ['pokemon-list', currentPage],
-    queryFn: () => fetchPokemonList(ITEMS_PER_PAGE, (currentPage - 1) * ITEMS_PER_PAGE),
-    enabled: selectedTypes.length === 0,
-  })
+  const previousTypes = useRef<string[]>(selectedTypes)
 
-  const typeQueries = useQueries({
-    queries: selectedTypes.map((type) => ({
-      queryKey: ['pokemon-by-type', type],
-      queryFn: () => fetchPokemonByTypeName(type),
-      enabled: selectedTypes.length > 0,
-    })),
-  })
+  useEffect(() => {
+    if (!arraysEqual(previousTypes.current, selectedTypes)) {
+      setCurrentPage(1)
+      previousTypes.current = selectedTypes
+    }
+  }, [selectedTypes, setCurrentPage])
+
+  const isFiltering = selectedTypes.length > 0
+  const filteredData = useFilteredPokemon(selectedTypes, currentPage)
+
+  const pokemonIds = isFiltering ? filteredData.pokemonIds : paginatedData.pokemonIds
+  const totalPages = isFiltering ? filteredData.totalPages : paginatedData.totalPages
+  const isLoading = isFiltering ? filteredData.isLoading : paginatedData.isLoading
 
   if (showFavoritesOnly) {
+    if (favorites.length === 0) {
+      return (
+        <div className="no-favorites">
+          <p>
+            You have no favorited Pokémon yet... Click on the heart icon on a Pokémon card to add it
+            to your favorites!
+          </p>
+        </div>
+      )
+    }
     return (
       <>
         {favorites.map((id) => (
@@ -49,74 +54,25 @@ export const PokemonListContainer = ({
     )
   }
 
-  if (selectedTypes.length > 0) {
-    const isLoading = typeQueries.some((query) => query.isLoading)
-    if (isLoading) return <p>Filtering Pokémon...</p>
-
-    // Consolidate results and map to IDs
-    const pokemonLists = typeQueries.map(
-      (query) =>
-        (query.data as PokemonFromTypeResponse)?.pokemon.map((p) =>
-          getPokemonIdFromUrl(p.pokemon.url),
-        ) || [],
-    )
-
-    if (pokemonLists.length === 0 || pokemonLists.every((list) => list.length === 0)) {
-      return <p>No Pokémon found for the selected type(s).</p>
-    }
-
-    // Calculate perfect and partial matches
-    const idCounts = new Map<number, number>()
-    pokemonLists.flat().forEach((id) => {
-      idCounts.set(id, (idCounts.get(id) || 0) + 1)
-    })
-
-    const perfectMatches: number[] = []
-    const partialMatches: number[] = []
-
-    idCounts.forEach((count, id) => {
-      if (count === selectedTypes.length) {
-        perfectMatches.push(id)
-      } else {
-        partialMatches.push(id)
-      }
-    })
-
-    // Sort for consistent order
-    perfectMatches.sort((a, b) => a - b)
-    partialMatches.sort((a, b) => a - b)
-
-    const finalPokemonIds = [...perfectMatches, ...partialMatches]
-    const totalPages = Math.ceil(finalPokemonIds.length / ITEMS_PER_PAGE)
-    const paginatedIds = finalPokemonIds.slice(
-      (currentPage - 1) * ITEMS_PER_PAGE,
-      currentPage * ITEMS_PER_PAGE,
-    )
-
+  if (isLoading) {
     return (
-      <>
-        {paginatedIds.map((id) => (
-          <PokeCard key={id} id={id} />
-        ))}
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={setCurrentPage}
-        />
-      </>
+      <div className="no-favorites">
+        <p>Filtering Pokémon...</p>
+      </div>
     )
   }
 
-  // Default view
-  if (isLoadingAllPokemon) return <p>Loading Pokémon...</p>
-
-  const pokemonIds =
-    allPokemonData?.results.map((p: { url: string }) => getPokemonIdFromUrl(p.url)) || []
-  const totalPages = allPokemonData ? Math.ceil(allPokemonData.count / ITEMS_PER_PAGE) : 0
+  if (pokemonIds.length === 0) {
+    return (
+      <div className="no-favorites">
+        <p>No Pokémon found.</p>
+      </div>
+    )
+  }
 
   return (
     <>
-      {pokemonIds.map((id: number) => (
+      {pokemonIds.map((id) => (
         <PokeCard key={id} id={id} />
       ))}
       <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />

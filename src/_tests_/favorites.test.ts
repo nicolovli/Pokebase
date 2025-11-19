@@ -1,4 +1,4 @@
-import { getFavorites, addFavorite, removeFavorite } from '../lib/favorites'
+import { getFavorites, addFavorite, removeFavorite } from '../lib'
 import { vi } from 'vitest'
 
 describe('Favorite Pokemon Local Storage Helper', () => {

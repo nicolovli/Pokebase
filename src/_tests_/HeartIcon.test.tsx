@@ -1,6 +1,5 @@
-// hearticon.test.tsx
 import { describe, it, expect } from 'vitest'
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HeartIcon } from '../components/HeartIcon'
 
@@ -38,9 +37,19 @@ describe('HeartIcon', () => {
 
   it('calls onClick when clicked', async () => {
     const onClick = vi.fn()
-    const { container } = render(<HeartIcon liked={false} onClick={onClick} />)
-    const svg = container.querySelector('svg')
-    await userEvent.click(svg!)
+    render(<HeartIcon liked={false} onClick={onClick} />)
+    const btn = screen.getByRole('button', { name: /add to favorites/i })
+    await userEvent.click(btn)
     expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('can be activated with Enter and Space', async () => {
+    const onClick = vi.fn()
+    render(<HeartIcon liked={false} onClick={onClick} />)
+    const btn = screen.getByRole('button', { name: /add to favorites/i })
+    btn.focus()
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard(' ') // space
+    expect(onClick).toHaveBeenCalledTimes(2)
   })
 })

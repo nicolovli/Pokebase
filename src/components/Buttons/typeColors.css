@@ -1,0 +1,202 @@
+:root {
+  --type-normal-bg: #acc4bb;
+  --type-normal-hover: #80a195;
+
+  --type-fire-bg: #eb6369;
+  --type-fire-hover: #d15157;
+
+  --type-water-bg: #19afe4;
+  --type-water-hover: #1494c2;
+
+  --type-electric-bg: #fbcd2f;
+  --type-electric-hover: #d9ad21;
+
+  --type-grass-bg: #bfc66b;
+  --type-grass-hover: #a8af5a;
+
+  --type-ice-bg: #4cd1c0;
+  --type-ice-hover: #3fb1a3;
+
+  --type-fighting-bg: #ca7d72;
+  --type-fighting-hover: #b46a60;
+
+  --type-poison-bg: #b188e1;
+  --type-poison-hover: #976dca;
+
+  --type-ground-bg: #c8b686;
+  --type-ground-hover: #ac9c70;
+
+  --type-flying-bg: #89aae3;
+  --type-flying-hover: #6f90c6;
+
+  --type-psychic-bg: #aa7aab;
+  --type-psychic-hover: #916693;
+
+  --type-bug-bg: #83c300;
+  --type-bug-hover: #6fa600;
+
+  --type-rock-bg: #e87236;
+  --type-rock-hover: #c85d28;
+
+  --type-ghost-bg: #8795b7;
+  --type-ghost-hover: #6f7c9b;
+
+  --type-dragon-bg: #bca55a;
+  --type-dragon-hover: #9e8a4a;
+
+  --type-dark-bg: #6a7193;
+  --type-dark-hover: #565d7f;
+
+  --type-steel-bg: #8f9194;
+  --type-steel-hover: #787a7c;
+
+  --type-fairy-bg: #e689c3;
+  --type-fairy-hover: #c86ea9;
+
+  --type-stellar-bg: #5b8cff;
+  --type-stellar-hover: #4074f5;
+
+  --type-unknown-bg: #a0a0a0;
+  --type-unknown-hover: #878787;
+}
+
+/* Auto-assign background colors for each type */
+.type-normal {
+  background-color: var(--type-normal-bg);
+}
+.type-normal:hover {
+  background-color: var(--type-normal-hover);
+}
+
+.type-fire {
+  background-color: var(--type-fire-bg);
+}
+.type-fire:hover {
+  background-color: var(--type-fire-hover);
+}
+
+.type-water {
+  background-color: var(--type-water-bg);
+}
+.type-water:hover {
+  background-color: var(--type-water-hover);
+}
+
+.type-electric {
+  background-color: var(--type-electric-bg);
+}
+.type-electric:hover {
+  background-color: var(--type-electric-hover);
+}
+
+.type-grass {
+  background-color: var(--type-grass-bg);
+}
+.type-grass:hover {
+  background-color: var(--type-grass-hover);
+}
+
+.type-ice {
+  background-color: var(--type-ice-bg);
+}
+.type-ice:hover {
+  background-color: var(--type-ice-hover);
+}
+
+.type-fighting {
+  background-color: var(--type-fighting-bg);
+}
+.type-fighting:hover {
+  background-color: var(--type-fighting-hover);
+}
+
+.type-poison {
+  background-color: var(--type-poison-bg);
+}
+.type-poison:hover {
+  background-color: var(--type-poison-hover);
+}
+
+.type-ground {
+  background-color: var(--type-ground-bg);
+}
+.type-ground:hover {
+  background-color: var(--type-ground-hover);
+}
+
+.type-flying {
+  background-color: var(--type-flying-bg);
+}
+.type-flying:hover {
+  background-color: var(--type-flying-hover);
+}
+
+.type-psychic {
+  background-color: var(--type-psychic-bg);
+}
+.type-psychic:hover {
+  background-color: var(--type-psychic-hover);
+}
+
+.type-bug {
+  background-color: var(--type-bug-bg);
+}
+.type-bug:hover {
+  background-color: var(--type-bug-hover);
+}
+
+.type-rock {
+  background-color: var(--type-rock-bg);
+}
+.type-rock:hover {
+  background-color: var(--type-rock-hover);
+}
+
+.type-ghost {
+  background-color: var(--type-ghost-bg);
+}
+.type-ghost:hover {
+  background-color: var(--type-ghost-hover);
+}
+
+.type-dragon {
+  background-color: var(--type-dragon-bg);
+}
+.type-dragon:hover {
+  background-color: var(--type-dragon-hover);
+}
+
+.type-dark {
+  background-color: var(--type-dark-bg);
+}
+.type-dark:hover {
+  background-color: var(--type-dark-hover);
+}
+
+.type-steel {
+  background-color: var(--type-steel-bg);
+}
+.type-steel:hover {
+  background-color: var(--type-steel-hover);
+}
+
+.type-fairy {
+  background-color: var(--type-fairy-bg);
+}
+.type-fairy:hover {
+  background-color: var(--type-fairy-hover);
+}
+
+.type-stellar {
+  background-color: var(--type-stellar-bg);
+}
+.type-stellar:hover {
+  background-color: var(--type-stellar-hover);
+}
+
+.type-unknown {
+  background-color: var(--type-unknown-bg);
+}
+.type-unknown:hover {
+  background-color: var(--type-unknown-hover);
+}
