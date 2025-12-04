@@ -3,10 +3,11 @@
 exports[`FilterButton > calls onToggle when clicked 1`] = `
 <DocumentFragment>
   <button
-    class="filterbutton"
+    aria-label="Show favorite."
+    class="filterbutton clickable"
     type="button"
   >
-    Sort by favorite
+    Show favorite
   </button>
 </DocumentFragment>
 `;
@@ -14,7 +15,8 @@ exports[`FilterButton > calls onToggle when clicked 1`] = `
 exports[`FilterButton > renders "Show All" when showFavoritesOnly is true 1`] = `
 <DocumentFragment>
   <button
-    class="filterbutton"
+    aria-label="Show all."
+    class="filterbutton clickable"
     type="button"
   >
     Show All
@@ -25,10 +27,11 @@ exports[`FilterButton > renders "Show All" when showFavoritesOnly is true 1`] = 
 exports[`FilterButton > renders "Sort by favorite" when showFavoritesOnly is false 1`] = `
 <DocumentFragment>
   <button
-    class="filterbutton"
+    aria-label="Show favorite."
+    class="filterbutton clickable"
     type="button"
   >
-    Sort by favorite
+    Show favorite
   </button>
 </DocumentFragment>
 `;

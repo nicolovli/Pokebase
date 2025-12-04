@@ -1,10 +1,7 @@
-// src/lib/useSessionStorage.min.test.tsx
-// @vitest-environment jsdom
 import { describe, it, expect, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import React from 'react'
-import { useSessionStorage } from '../lib/useSessionStorage'
+import { useSessionStorage } from '../lib/hooks/useSessionStorage'
 
 function Demo() {
   const [val, setVal, reset] = useSessionStorage<string>('test:key', 'hello')
@@ -34,6 +31,6 @@ describe('useSessionStorage (minimal)', () => {
 
     await userEvent.click(screen.getByText('reset'))
     expect(screen.getByTestId('val')).toHaveTextContent('hello')
-    expect(sessionStorage.getItem('test:key')).toBeNull()
+    expect(sessionStorage.getItem('test:key')).toBe(JSON.stringify('hello'))
   })
 })

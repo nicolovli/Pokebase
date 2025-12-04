@@ -2,9 +2,9 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { vi } from 'vitest'
-import { PokeCard } from '../components/PokeCard'
 import { MemoryRouter } from 'react-router-dom'
-import { FavoritesProvider } from '../context/FavoritesContext'
+import { FavoritesProvider } from '../lib'
+import { PokeCard } from '../components/InfoCard'
 
 // Mocking of api calls and useNavigate to check navigation without actually changing routes
 vi.mock('../api/pokeApi', async () => {
@@ -52,8 +52,10 @@ describe('PokeCard', () => {
   })
 
   it('renders loading state', () => {
-    const { asFragment } = renderWithProviders(<PokeCard id={25} />)
-    expect(screen.getByText('Loading...')).toBeInTheDocument()
+    const { asFragment, container } = renderWithProviders(<PokeCard id={25} />)
+    const placeholderCard = container.querySelector('.poke-card.placeholder')
+    expect(placeholderCard).toBeTruthy()
+    expect(placeholderCard?.querySelector('.placeholder-name')).toBeTruthy()
     expect(asFragment()).toMatchSnapshot()
   })
 

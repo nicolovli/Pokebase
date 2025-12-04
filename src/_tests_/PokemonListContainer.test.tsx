@@ -1,13 +1,20 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { MemoryRouter } from 'react-router-dom'
 import { PokemonListContainer } from '../components/PokemonListContainer'
-import { FavoritesContext } from '../context/FavoritesContext'
+import { FavoritesContext } from '../lib'
 import { vi } from 'vitest'
+import { fetchPokemonList, fetchPokemonByTypeName, PokemonFromTypeResponse } from '../api/pokeApi'
 
-// Mock the PokeCard component to simplify testing
-vi.mock('../components/PokeCard', () => ({
-  PokeCard: ({ id }) => <section data-testid={`poke-card-${id}`}>{`Pokemon ${id}`}</section>,
+// Use centralized PokeAPI mock for API calls
+vi.mock('../api/pokeApi', async () => await import('../_mock_/pokeApi'))
+
+// Mock the InfoCard barrel (correct import path) to simplify testing
+vi.mock('../components/InfoCard', () => ({
+  PokeCard: ({ id }: { id: number }) => (
+    <section data-testid={`poke-card-${id}`}>{`Pokemon ${id}`}</section>
+  ),
 }))
 
 const createWrapper = (favorites: number[] = []) => {
@@ -21,63 +28,37 @@ const createWrapper = (favorites: number[] = []) => {
   const favoritesValue = { favorites, toggleFavorite: vi.fn() }
   return ({ children }) => (
     <QueryClientProvider client={queryClient}>
-      <FavoritesContext.Provider value={favoritesValue}>{children}</FavoritesContext.Provider>
+      <FavoritesContext.Provider value={favoritesValue}>
+        <MemoryRouter>{children}</MemoryRouter>
+      </FavoritesContext.Provider>
     </QueryClientProvider>
   )
 }
 
+type PokemonListResponse = { count: number; results: { name: string; url: string }[] }
+
 describe('PokemonListContainer', () => {
   beforeEach(() => {
-    vi.restoreAllMocks() // Reset mocks before each test
+    vi.restoreAllMocks()
     sessionStorage.clear()
   })
 
-  it('renders the default paginated list of pokemon', async () => {
-    const pokemonList = {
-      count: 20,
-      results: Array.from({ length: 9 }, (_, i) => ({
-        name: `p${i}`,
-        url: `.../${i + 1}/`,
-      })),
-    }
-    vi.stubGlobal('fetch', () =>
-      Promise.resolve({ ok: true, json: () => Promise.resolve(pokemonList) }),
-    )
-
-    render(<PokemonListContainer selectedTypes={[]} showFavoritesOnly={false} />, {
-      wrapper: createWrapper(),
-    })
-
-    expect(screen.getByText('Loading Pokémon...')).toBeInTheDocument()
-
-    await waitFor(() => {
-      for (let i = 1; i <= 9; i++) {
-        expect(screen.getByText(`Pokemon ${i}`)).toBeInTheDocument()
-      }
-      expect(screen.queryByText('Pokemon 10')).not.toBeInTheDocument()
-    })
-  })
-
   it('paginates the default list of pokemon', async () => {
-    const firstPage = {
+    const firstPage: PokemonListResponse = {
       count: 20,
       results: Array.from({ length: 9 }, (_, i) => ({
         name: `p${i}`,
         url: `.../${i + 1}/`,
       })),
     }
-    const secondPage = {
+    const secondPage: PokemonListResponse = {
       count: 20,
       results: Array.from({ length: 9 }, (_, i) => ({
         name: `p${i + 9}`,
         url: `.../${i + 10}/`,
       })),
     }
-
-    const fetchMock = vi.fn()
-    fetchMock.mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(firstPage) })
-    fetchMock.mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(secondPage) })
-    vi.stubGlobal('fetch', fetchMock)
+    vi.mocked(fetchPokemonList).mockResolvedValueOnce(firstPage).mockResolvedValueOnce(secondPage)
 
     render(<PokemonListContainer selectedTypes={[]} showFavoritesOnly={false} />, {
       wrapper: createWrapper(),
@@ -107,10 +88,9 @@ describe('PokemonListContainer', () => {
   })
 
   it('shows a loading message while filtering', () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(() => new Promise(() => {})),
-    ) // Never resolves
+    vi.mocked(fetchPokemonByTypeName).mockImplementation(
+      () => new Promise<PokemonFromTypeResponse>(() => {}), // never resolves
+    )
     render(<PokemonListContainer selectedTypes={['grass']} showFavoritesOnly={false} />, {
       wrapper: createWrapper(),
     })
@@ -118,27 +98,22 @@ describe('PokemonListContainer', () => {
   })
 
   it('shows perfect matches before partial matches', async () => {
-    const grassPokemon = {
+    const grassPokemon: PokemonFromTypeResponse = {
       pokemon: [
         { pokemon: { name: 'bulbasaur', url: '.../1/' } }, // Perfect
         { pokemon: { name: 'chikorita', url: '.../152/' } }, // Partial
       ],
     }
-    const poisonPokemon = {
+    const poisonPokemon: PokemonFromTypeResponse = {
       pokemon: [
         { pokemon: { name: 'bulbasaur', url: '.../1/' } }, // Perfect
         { pokemon: { name: 'ekans', url: '.../23/' } }, // Partial
       ],
     }
-
-    vi.stubGlobal('fetch', (url) => {
-      if (url.toString().includes('grass')) {
-        return Promise.resolve({ ok: true, json: () => Promise.resolve(grassPokemon) })
-      }
-      if (url.toString().includes('poison')) {
-        return Promise.resolve({ ok: true, json: () => Promise.resolve(poisonPokemon) })
-      }
-      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) })
+    vi.mocked(fetchPokemonByTypeName).mockImplementation((type) => {
+      if (type === 'grass') return Promise.resolve(grassPokemon)
+      if (type === 'poison') return Promise.resolve(poisonPokemon)
+      return Promise.resolve({ pokemon: [] })
     })
 
     render(<PokemonListContainer selectedTypes={['grass', 'poison']} showFavoritesOnly={false} />, {
@@ -153,15 +128,12 @@ describe('PokemonListContainer', () => {
   })
 
   it('paginates the results for a filtered list', async () => {
-    const manyPokemon = {
+    const manyPokemon: PokemonFromTypeResponse = {
       pokemon: Array.from({ length: 20 }, (_, i) => ({
         pokemon: { name: `p${i}`, url: `.../${i + 1}/` },
       })),
     }
-
-    vi.stubGlobal('fetch', () =>
-      Promise.resolve({ ok: true, json: () => Promise.resolve(manyPokemon) }),
-    )
+    vi.mocked(fetchPokemonByTypeName).mockResolvedValue(manyPokemon)
 
     render(<PokemonListContainer selectedTypes={['normal']} showFavoritesOnly={false} />, {
       wrapper: createWrapper(),

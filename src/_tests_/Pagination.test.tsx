@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { vi } from 'vitest'
-import { Pagination } from '../components/Pagination'
 import userEvent from '@testing-library/user-event'
+import { Pagination } from '../components/Pagination'
 
 describe('Pagination', () => {
   const onPageChange = vi.fn()
@@ -12,7 +12,9 @@ describe('Pagination', () => {
 
   it('renders correctly', () => {
     render(<Pagination currentPage={2} totalPages={5} onPageChange={onPageChange} />)
-    expect(screen.getByText('Page 2 of 5')).toBeInTheDocument()
+    expect(screen.getByText(/Page/i)).toBeInTheDocument()
+    expect(screen.getByDisplayValue('2')).toBeInTheDocument()
+    expect(screen.getByText(/of 5/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /previous/i })).toBeEnabled()
     expect(screen.getByRole('button', { name: /next/i })).toBeEnabled()
   })

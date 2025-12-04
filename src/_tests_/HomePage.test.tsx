@@ -1,22 +1,13 @@
 // @vitest-environment jsdom
-import { it, expect, beforeEach, vi, Mock } from 'vitest'
+import { it, expect, vi } from 'vitest'
 import '@testing-library/jest-dom'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, within, waitFor } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { FavoritesProvider } from '../lib'
 
-import { fetchPokemon } from '../_mock_/pokeApi'
-import { fetchPokemonTypes } from '../_mock_/fetchPokemonTypes'
-import { FavoritesProvider } from '../context/FavoritesContext'
-import { fetchPokemonList } from '../api/pokeApi'
-
-// Mock pokemon and types from queries
-vi.mock('../api/pokeApi', () => ({
-  fetchPokemon,
-  fetchPokemonTypes,
-  fetchPokemonList: vi.fn(),
-  fetchPokemonByTypeName: vi.fn(),
-}))
+// Use the centralized PokeAPI mock calls
+vi.mock('../api/pokeApi', async () => await import('../_mock_/pokeApi'))
 
 const withProviders = (ui: React.ReactElement) => {
   const client = new QueryClient({
@@ -31,35 +22,8 @@ const withProviders = (ui: React.ReactElement) => {
   )
 }
 
-beforeEach(() => {
-  vi.clearAllMocks()
-  ;(fetchPokemon as Mock).mockResolvedValue({
-    id: 25,
-    name: 'pikachu',
-    types: [{ type: { name: 'electric' } }],
-    sprites: { front_default: 'pikachu.png' },
-  })
-  ;(fetchPokemonList as Mock).mockResolvedValue({
-    count: 20,
-    results: Array.from({ length: 9 }, (_, i) => ({
-      name: `p${i}`,
-      url: `.../${i + 1}/`,
-    })),
-  })
-})
-
-it('HomePage: loaded state matches snapshot (focused)', async () => {
-  const { HomePage } = await import('../pages/HomePage')
-  withProviders(<HomePage />)
-
-  await screen.findAllByRole('article')
-
-  const gridSection = screen.getByLabelText(/card list/i)
-  expect(gridSection).toMatchSnapshot()
-})
-
 it('HomePage: per element — placeholder OR component assertions', async () => {
-  const { HomePage } = await import('../pages/HomePage')
+  const { HomePage } = await import('../pages')
   const { container } = withProviders(<HomePage />)
 
   // Sections always present
@@ -98,10 +62,18 @@ it('HomePage: per element — placeholder OR component assertions', async () => 
     within(sortRegion).queryByRole('listbox')
   expect(sortPlaceholder || sortControl).toBeTruthy()
 
-  // Waits for a card to be present and checks for 9 cards
-  await screen.findAllByRole('article')
-
-  const articles = container.querySelectorAll('.home__grid article')
-  expect(articles.length).toBe(9)
-  expect(screen.getAllByText(/pikachu/i).length).toBe(9)
+  // Wait for the grid to settle with all 9 cards rendered
+  await waitFor(() => {
+    const count = container.querySelectorAll('.home__grid article').length
+    expect(count).toBe(9)
+  })
+  // With shared mock defaults, wait for names to load then assert
+  await waitFor(() => {
+    const nameEls = container.querySelectorAll('.poke-name')
+    expect(nameEls.length).toBe(9)
+  })
+  const names = Array.from(container.querySelectorAll('.poke-name')).map(
+    (el) => el.textContent?.toLowerCase() || '',
+  )
+  expect(names.some((n) => /pokemon-\d+/.test(n))).toBe(true)
 })

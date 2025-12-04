@@ -3,9 +3,13 @@
 exports[`ArrowRight component > renders correctly 1`] = `
 <DocumentFragment>
   <svg
+    aria-label="right arrow"
+    class="clickable"
     data-testid="arrow_right"
     fill="none"
     height="50"
+    role="button"
+    tabindex="0"
     viewBox="0 0 105 105"
     width="50"
     xmlns="http://www.w3.org/2000/svg"

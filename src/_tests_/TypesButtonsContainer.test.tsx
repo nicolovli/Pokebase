@@ -3,19 +3,15 @@ import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 import '@testing-library/jest-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { TypesButtonsContainer } from '../components/TypesButtonsContainer'
 import { ReactNode } from 'react'
-import * as pokeApi from '../api/pokeApi'
+import * as pokeApi from '../api'
+import { TypesButtonsContainer } from '../components/Buttons'
+import { defaultTypes } from '../_mock_/pokeApi'
 
-// IMPORTANT: mock the SAME module path the component imports
-vi.mock('../api/pokeApi', () => {
-  type TypesResp = { results: { name: string }[] }
-  return {
-    fetchPokemonTypes: vi.fn<() => Promise<TypesResp>>(),
-  }
-})
+// Use the centralized PokeAPI mock calls
+vi.mock('../api/pokeApi', async () => await import('../_mock_/pokeApi'))
 
-const mockTypes = [{ name: 'fire' }, { name: 'water' }, { name: 'grass' }]
+const mockTypes = defaultTypes().results
 
 const createTestQueryClient = () =>
   new QueryClient({
@@ -28,7 +24,6 @@ const renderWithRQ = (ui: ReactNode) =>
 describe('TypesButtonsContainer', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    // Key point: wipe persisted filters so initialSelected can take effect
     sessionStorage.clear()
   })
 
@@ -88,5 +83,46 @@ describe('TypesButtonsContainer', () => {
 
     const grassBtn = await screen.findByRole('button', { name: /grass/i })
     expect(grassBtn).toHaveClass('isSelected')
+  })
+
+  it('enables reset when a type is selected and clears on click', async () => {
+    const onChange = vi.fn()
+    vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
+
+    renderWithRQ(<TypesButtonsContainer onTypesChange={onChange} initialSelected={[]} />)
+
+    const resetBtn = await screen.findByRole('button', { name: /reset type/i })
+    expect(resetBtn).toBeDisabled()
+
+    const fireBtn = await screen.findByRole('button', { name: /fire type not selected/i })
+    await userEvent.click(fireBtn)
+
+    expect(resetBtn).not.toBeDisabled()
+
+    await userEvent.click(resetBtn)
+    await waitFor(() => {
+      expect(onChange).toHaveBeenCalledWith([])
+    })
+    expect(resetBtn).toBeDisabled()
+  })
+
+  it('restores selection from sessionStorage on remount', async () => {
+    vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
+
+    const { unmount } = renderWithRQ(
+      <TypesButtonsContainer onTypesChange={vi.fn()} initialSelected={[]} />,
+    )
+
+    const grassBtn = await screen.findByRole('button', { name: /grass type not selected/i })
+    await userEvent.click(grassBtn)
+
+    // Unmount and mount again – selection should persist from sessionStorage
+    unmount()
+
+    vi.mocked(pokeApi.fetchPokemonTypes).mockResolvedValueOnce({ results: mockTypes })
+    renderWithRQ(<TypesButtonsContainer onTypesChange={vi.fn()} initialSelected={[]} />)
+
+    const grassAfter = await screen.findByRole('button', { name: /grass/i })
+    expect(grassAfter).toHaveClass('isSelected')
   })
 })

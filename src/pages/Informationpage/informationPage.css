@@ -1,0 +1,22 @@
+#informationPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: auto;
+}
+
+#homeAndArrow {
+  display: flex;
+  align-items: center;
+  width: 80%;
+  max-width: 1200px;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+#arrow {
+  display: flex;
+  gap: 1rem;
+  cursor: pointer;
+}

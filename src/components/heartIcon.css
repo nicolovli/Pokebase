@@ -2,3 +2,7 @@
   cursor: pointer;
   transition: fill 0.2s ease;
 }
+
+.hearticon:hover {
+  fill: pink;
+}

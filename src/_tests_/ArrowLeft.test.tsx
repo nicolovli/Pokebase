@@ -1,5 +1,5 @@
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { ArrowLeft } from '../components/ArrowLeft'
+import { ArrowLeft } from '../components/Buttons/ArrowLeft'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
