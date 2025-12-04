@@ -9,7 +9,7 @@ import { FavoritesProvider, queryClient } from './lib'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter basename="/project1">
+      <BrowserRouter>
         <FavoritesProvider>
           <App />
         </FavoritesProvider>
